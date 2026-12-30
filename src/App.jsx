@@ -53,11 +53,6 @@ export default function App() {
     [allFrames, frameId]
   );
 
-  const handleOpenAdmin = () => {
-    window.history.pushState({}, '', '/admin');
-    setView('admin');
-  };
-
   const handleAddCustomFrame = (newFrame) => {
     const nextList = [...customFrames, newFrame];
     setCustomFrames(nextList);
@@ -107,8 +102,6 @@ export default function App() {
       <Header
         showBack={view !== 'landing'}
         onBack={handleBack}
-        isAdmin={view === 'admin'}
-        onOpenAdmin={handleOpenAdmin}
         subtitle={
           view === 'admin'
             ? 'Print Station • 4R (2 Strip)'

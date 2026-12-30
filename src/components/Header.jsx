@@ -1,7 +1,7 @@
-import { ArrowLeft, Printer } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { PaperPlaneIcon } from './PaperPlaneLogo';
 
-export default function Header({ showBack = false, onBack, subtitle, isAdmin = false, onOpenAdmin }) {
+export default function Header({ showBack = false, onBack, subtitle }) {
   return (
     <header className="no-print sticky top-0 z-30 w-full border-b border-white/10 bg-[#0b192c]/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
@@ -34,23 +34,9 @@ export default function Header({ showBack = false, onBack, subtitle, isAdmin = f
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          {!isAdmin && onOpenAdmin && (
-            <button
-              type="button"
-              onClick={onOpenAdmin}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 text-[11px] font-semibold text-sky-100 transition hover:bg-white/15 active:scale-95"
-              title="Buka Monitoring Print Station"
-            >
-              <Printer className="h-3.5 w-3.5 text-[#38bdf8]" />
-              <span className="hidden sm:inline">Print Station</span>
-            </button>
-          )}
-
-          <span className="rounded-full border border-sky-300/20 bg-white/8 px-3 py-1 text-[11px] font-semibold tracking-wide text-sky-100 backdrop-blur-md">
-            GSA
-          </span>
-        </div>
+        <span className="rounded-full border border-sky-300/20 bg-white/8 px-3 py-1 text-[11px] font-semibold tracking-wide text-sky-100 backdrop-blur-md">
+          GSA
+        </span>
       </div>
     </header>
   );
