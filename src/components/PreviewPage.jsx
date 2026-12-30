@@ -20,6 +20,7 @@ export default function PreviewPage({ imageDataUrl, activeFrame, filterId, onRet
   const [downloaded, setDownloaded] = useState(false);
   const [canShareFile, setCanShareFile] = useState(false);
   const [showQrModal, setShowQrModal] = useState(false);
+  const [uploadedStripUrl, setUploadedStripUrl] = useState('');
 
   // Print request state
   const [showPrintForm, setShowPrintForm] = useState(false);
@@ -75,7 +76,11 @@ export default function PreviewPage({ imageDataUrl, activeFrame, filterId, onRet
         dataUrl: imageDataUrl,
         guestName: guestName.trim() || 'Tamu Voyage',
         frameName: activeFrame.name,
+        existingImageUrl: uploadedStripUrl,
       });
+      if (res.mode === 'supabase' && res.item?.image_url) {
+        setUploadedStripUrl(res.item.image_url);
+      }
       setPrintSentInfo(res);
       setShowPrintForm(false);
     } catch (err) {
@@ -270,8 +275,14 @@ export default function PreviewPage({ imageDataUrl, activeFrame, filterId, onRet
         </section>
       </div>
 
-      {/* QR Code Placeholder Modal */}
-      <QrCodeModal isOpen={showQrModal} onClose={() => setShowQrModal(false)} />
+      {/* QR Code Modal (Uploads to Supabase Storage & generates scannable QR) */}
+      <QrCodeModal
+        isOpen={showQrModal}
+        onClose={() => setShowQrModal(false)}
+        imageDataUrl={imageDataUrl}
+        uploadedUrl={uploadedStripUrl}
+        onUploaded={setUploadedStripUrl}
+      />
     </main>
   );
 }

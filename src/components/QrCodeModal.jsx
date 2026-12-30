@@ -1,7 +1,46 @@
-import { useEffect } from 'react';
-import { X, QrCode, CloudUpload } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { X, QrCode, Copy, Check, AlertCircle, RotateCcw } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
+import { isSupabaseConfigured } from '../lib/supabase';
+import { uploadStripToStorage } from '../utils/printQueue';
 
-export default function QrCodeModal({ isOpen, onClose }) {
+export default function QrCodeModal({
+  isOpen,
+  onClose,
+  imageDataUrl,
+  uploadedUrl,
+  onUploaded,
+}) {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  const generateQr = async () => {
+    if (!imageDataUrl || uploadedUrl) return;
+    if (!isSupabaseConfigured) {
+      setError('Supabase belum tersambung. Pastikan VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY sudah aktif.');
+      return;
+    }
+
+    setLoading(true);
+    setError('');
+    try {
+      const publicUrl = await uploadStripToStorage(imageDataUrl);
+      onUploaded?.(publicUrl);
+    } catch (err) {
+      setError(err.message || 'Gagal membuat QR Code. Coba lagi.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (isOpen && !uploadedUrl) {
+      generateQr();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e) => {
@@ -12,6 +51,17 @@ export default function QrCodeModal({ isOpen, onClose }) {
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
+
+  const handleCopy = async () => {
+    if (!uploadedUrl) return;
+    try {
+      await navigator.clipboard.writeText(uploadedUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Ignore clipboard failure
+    }
+  };
 
   return (
     <div
@@ -42,22 +92,68 @@ export default function QrCodeModal({ isOpen, onClose }) {
           </div>
 
           <h3 id="qr-modal-title" className="font-display text-lg font-bold text-white">
-            QR Code Share
+            Scan QR Code
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-sky-200/75">
-            Scan QR Code untuk mengunduh Photo Strip yang sama dari HP lain.
+            Scan pakai kamera HP lain untuk langsung membuka & mengunduh Photo Strip ini.
           </p>
 
-          {/* Placeholder QR Box */}
-          <div className="my-5 flex h-48 w-48 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-sky-300/30 bg-white/5 p-4">
-            <CloudUpload className="mb-2 h-8 w-8 text-[#38bdf8]" />
-            <span className="rounded-full bg-[#38bdf8]/20 px-2.5 py-0.5 text-[11px] font-bold text-sky-200">
-              Segera Hadir (Tahap 2)
-            </span>
-            <p className="mt-2 text-[11px] leading-snug text-sky-200/75">
-              Integrasi upload Cloud Storage (Cloudinary / Firebase) & generator QR Code akan
-              dihubungkan di tahap berikutnya.
-            </p>
+          {/* QR Container */}
+          <div className="my-5 flex min-h-[212px] w-full flex-col items-center justify-center">
+            {loading && (
+              <div className="flex h-52 w-52 flex-col items-center justify-center rounded-2xl border border-white/15 bg-white/5 p-4">
+                <div className="mb-3 h-8 w-8 animate-spin rounded-full border-3 border-white/20 border-t-[#38bdf8]" />
+                <p className="text-xs font-semibold text-sky-100">Membuat QR Code...</p>
+                <p className="mt-1 text-[11px] text-sky-200/65">Mengunggah foto ke cloud</p>
+              </div>
+            )}
+
+            {!loading && error && (
+              <div className="flex h-52 w-full flex-col items-center justify-center rounded-2xl border border-red-400/30 bg-red-500/10 p-4 text-center">
+                <AlertCircle className="mb-2 h-7 w-7 text-red-300" />
+                <p className="text-xs leading-relaxed text-red-200">{error}</p>
+                <button
+                  type="button"
+                  onClick={generateQr}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/25"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Coba Lagi</span>
+                </button>
+              </div>
+            )}
+
+            {!loading && !error && uploadedUrl && (
+              <div className="flex flex-col items-center gap-3">
+                <div className="rounded-2xl bg-white p-3.5 shadow-xl">
+                  <QRCodeSVG
+                    value={uploadedUrl}
+                    size={184}
+                    level="M"
+                    bgColor="#ffffff"
+                    fgColor="#0b192c"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/8 px-3.5 py-2 text-xs font-semibold text-sky-100 transition hover:bg-white/15"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-300" />
+                      <span>Link Tersalin!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5 text-[#38bdf8]" />
+                      <span>Salin Link Foto</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
           </div>
 
           <button

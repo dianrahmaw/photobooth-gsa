@@ -11,7 +11,10 @@ import {
   WifiOff,
   Info,
   RotateCcw,
+  QrCode,
+  X,
 } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { isSupabaseConfigured } from '../lib/supabase';
 import {
   deletePrintItem,
@@ -42,6 +45,9 @@ export default function AdminPrintPage() {
   const [showCutGuide, setShowCutGuide] = useState(true);
   const [printingItem, setPrintingItem] = useState(null);
   const [busyId, setBusyId] = useState(null);
+  const [showBoothQr, setShowBoothQr] = useState(false);
+
+  const boothUrl = typeof window !== 'undefined' ? window.location.origin : '';
 
   const loadQueue = useCallback(async () => {
     try {
@@ -60,7 +66,18 @@ export default function AdminPrintPage() {
     const unsubscribe = subscribePrintQueue(() => {
       loadQueue();
     });
-    return unsubscribe;
+
+    // Auto-poll every 5s as a safety fallback if WebSocket Realtime is blocked on venue WiFi
+    const intervalId = isSupabaseConfigured
+      ? setInterval(() => {
+          loadQueue();
+        }, 5000)
+      : null;
+
+    return () => {
+      unsubscribe();
+      if (intervalId) clearInterval(intervalId);
+    };
   }, [loadQueue]);
 
   const counts = useMemo(() => {
@@ -161,6 +178,15 @@ export default function AdminPrintPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowBoothQr(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-sky-300/35 bg-[#38bdf8]/15 px-3.5 py-2 text-xs font-bold text-sky-100 transition hover:bg-[#38bdf8]/25 active:scale-95"
+            >
+              <QrCode className="h-3.5 w-3.5 text-[#38bdf8]" />
+              <span>QR Booth Peserta</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setShowCutGuide((prev) => !prev)}
@@ -414,6 +440,57 @@ export default function AdminPrintPage() {
 
       {/* Hidden on screen, printed at exact 4in x 6in (4R) with 2 identical strips */}
       <PrintSheet4R imageUrl={printingItem?.image_url} showCutGuide={showCutGuide} />
+
+      {/* QR Code Modal for Booth Entrance (so participants can scan to open Photobooth) */}
+      {showBoothQr && (
+        <div
+          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#060f1c]/75 p-4 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setShowBoothQr(false)}
+        >
+          <div
+            className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#102544] to-[#0b192c] p-6 text-center text-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setShowBoothQr(false)}
+              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-sky-200/70 transition hover:bg-white/10 hover:text-white"
+              aria-label="Tutup"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <h3 className="font-display text-lg font-bold text-white">QR Link Photobooth</h3>
+            <p className="mt-1 text-xs text-sky-200/75">
+              Arahkan peserta untuk scan QR ini agar langsung masuk ke web Photobooth di HP mereka.
+            </p>
+
+            <div className="my-5 inline-block rounded-2xl bg-white p-4 shadow-xl">
+              <QRCodeSVG
+                value={boothUrl}
+                size={200}
+                level="M"
+                bgColor="#ffffff"
+                fgColor="#0b192c"
+              />
+            </div>
+
+            <p className="mb-4 break-all rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-[11px] font-medium text-sky-200">
+              {boothUrl}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => setShowBoothQr(false)}
+              className="w-full rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#0ea5e9] py-3 text-sm font-extrabold text-[#0b192c] transition hover:brightness-110"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }

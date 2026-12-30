@@ -30,35 +30,48 @@ async function dataUrlToBlob(dataUrl) {
 }
 
 /**
+ * Upload a rendered Photo Strip PNG dataUrl to Supabase Storage and return its public URL.
+ */
+export async function uploadStripToStorage(dataUrl) {
+  if (!isSupabaseConfigured || !supabase) {
+    throw new Error('Supabase belum tersambung. Pastikan VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY sudah diisi.');
+  }
+
+  const blob = await dataUrlToBlob(dataUrl);
+  const fileName = `strip-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.png`;
+
+  const { error: uploadError } = await supabase.storage
+    .from(BUCKET_NAME)
+    .upload(fileName, blob, {
+      contentType: 'image/png',
+      cacheControl: '3600',
+      upsert: false,
+    });
+
+  if (uploadError) {
+    throw new Error(`Gagal mengunggah foto ke Supabase Storage: ${uploadError.message}`);
+  }
+
+  const { data: publicUrlData } = supabase.storage.from(BUCKET_NAME).getPublicUrl(fileName);
+  const imageUrl = publicUrlData?.publicUrl;
+
+  if (!imageUrl) {
+    throw new Error('Gagal mendapatkan URL publik foto dari Supabase.');
+  }
+
+  return imageUrl;
+}
+
+/**
  * Submit a rendered Photo Strip PNG to the Print Queue.
  * Uses Supabase Storage + Database when configured, or falls back to localStorage for local testing.
  */
-export async function submitPrintRequest({ dataUrl, guestName, frameName }) {
+export async function submitPrintRequest({ dataUrl, guestName, frameName, existingImageUrl }) {
   const cleanName = guestName?.trim() || 'Tamu Voyage';
   const cleanFrame = frameName?.trim() || 'Gemini Voyage';
 
   if (isSupabaseConfigured && supabase) {
-    const blob = await dataUrlToBlob(dataUrl);
-    const fileName = `strip-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.png`;
-
-    const { error: uploadError } = await supabase.storage
-      .from(BUCKET_NAME)
-      .upload(fileName, blob, {
-        contentType: 'image/png',
-        cacheControl: '3600',
-        upsert: false,
-      });
-
-    if (uploadError) {
-      throw new Error(`Gagal mengunggah foto ke Supabase Storage: ${uploadError.message}`);
-    }
-
-    const { data: publicUrlData } = supabase.storage.from(BUCKET_NAME).getPublicUrl(fileName);
-    const imageUrl = publicUrlData?.publicUrl;
-
-    if (!imageUrl) {
-      throw new Error('Gagal mendapatkan URL publik foto dari Supabase.');
-    }
+    const imageUrl = existingImageUrl || (await uploadStripToStorage(dataUrl));
 
     const { data, error: insertError } = await supabase
       .from(TABLE_NAME)
