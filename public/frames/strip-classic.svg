@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 2160" width="900" height="2160">
+  <!-- White strip with 3 transparent 4:3 cutouts -->
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M0,0 H900 V2160 H0 Z M80,120 H820 A20,20 0 0 1 840,140 V685 A20,20 0 0 1 820,705 H80 A20,20 0 0 1 60,685 V140 A20,20 0 0 1 80,120 Z M80,745 H820 A20,20 0 0 1 840,765 V1310 A20,20 0 0 1 820,1330 H80 A20,20 0 0 1 60,1310 V765 A20,20 0 0 1 80,745 Z M80,1370 H820 A20,20 0 0 1 840,1390 V1935 A20,20 0 0 1 820,1955 H80 A20,20 0 0 1 60,1935 V1390 A20,20 0 0 1 80,1370 Z"/>
+
+  <!-- Top 4-color Google bar -->
+  <rect x="0" y="0" width="225" height="14" fill="#4285F4"/>
+  <rect x="225" y="0" width="225" height="14" fill="#EA4335"/>
+  <rect x="450" y="0" width="225" height="14" fill="#FBBC05"/>
+  <rect x="675" y="0" width="225" height="14" fill="#34A853"/>
+
+  <!-- Header label -->
+  <text x="450" y="78" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700" fill="#64748B" letter-spacing="4">GSA PHOTO STRIP</text>
+
+  <!-- Subtle slot borders -->
+  <rect x="60" y="120" width="780" height="585" rx="20" fill="none" stroke="#E2E8F0" stroke-width="3"/>
+  <rect x="60" y="745" width="780" height="585" rx="20" fill="none" stroke="#E2E8F0" stroke-width="3"/>
+  <rect x="60" y="1370" width="780" height="585" rx="20" fill="none" stroke="#E2E8F0" stroke-width="3"/>
+
+  <!-- Bottom GSA branding -->
+  <circle cx="384" cy="2018" r="10" fill="#4285F4"/>
+  <circle cx="428" cy="2018" r="10" fill="#EA4335"/>
+  <circle cx="472" cy="2018" r="10" fill="#FBBC05"/>
+  <circle cx="516" cy="2018" r="10" fill="#34A853"/>
+  <text x="450" y="2074" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="34" font-weight="800" fill="#0F172A">Google Student Ambassador</text>
+  <text x="450" y="2112" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="600" fill="#4285F4">#GSAEvent</text>
+</svg>

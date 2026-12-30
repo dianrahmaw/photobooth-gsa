@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <!-- Frame base with transparent 4:5 photo window cutout -->
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M0,0 H1080 V1350 H0 Z M84,84 H996 A24,24 0 0 1 1020,108 V1102 A24,24 0 0 1 996,1126 H84 A24,24 0 0 1 60,1102 V108 A24,24 0 0 1 84,84 Z"/>
+
+  <!-- Subtle inner border around photo -->
+  <rect x="60" y="84" width="960" height="1042" rx="24" fill="none" stroke="#E2E8F0" stroke-width="3"/>
+
+  <!-- Top Google 4-color accent bar -->
+  <rect x="0" y="0" width="270" height="14" fill="#4285F4"/>
+  <rect x="270" y="0" width="270" height="14" fill="#EA4335"/>
+  <rect x="540" y="0" width="270" height="14" fill="#FBBC05"/>
+  <rect x="810" y="0" width="270" height="14" fill="#34A853"/>
+
+  <!-- Bottom GSA branding -->
+  <g transform="translate(60, 1180)">
+    <!-- 4-dot Google emblem -->
+    <circle cx="16" cy="28" r="10" fill="#4285F4"/>
+    <circle cx="44" cy="28" r="10" fill="#EA4335"/>
+    <circle cx="72" cy="28" r="10" fill="#FBBC05"/>
+    <circle cx="100" cy="28" r="10" fill="#34A853"/>
+
+    <text x="132" y="26" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="34" font-weight="800" fill="#0F172A" letter-spacing="-0.5">Google Student Ambassador</text>
+    <text x="132" y="64" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="500" fill="#64748B" letter-spacing="1.5">OFFICIAL EVENT PHOTOBOOTH</text>
+  </g>
+
+  <!-- Right pill badge -->
+  <rect x="844" y="1192" width="176" height="52" rx="26" fill="#F1F5F9"/>
+  <text x="932" y="1226" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="#4285F4">#GSAEvent</text>
+</svg>

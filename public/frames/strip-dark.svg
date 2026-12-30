@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 2160" width="900" height="2160">
+  <!-- Dark sleek strip with 3 cutouts -->
+  <path fill="#111827" fill-rule="evenodd" d="M0,0 H900 V2160 H0 Z M80,120 H820 A20,20 0 0 1 840,140 V685 A20,20 0 0 1 820,705 H80 A20,20 0 0 1 60,685 V140 A20,20 0 0 1 80,120 Z M80,745 H820 A20,20 0 0 1 840,765 V1310 A20,20 0 0 1 820,1330 H80 A20,20 0 0 1 60,1310 V765 A20,20 0 0 1 80,745 Z M80,1370 H820 A20,20 0 0 1 840,1390 V1935 A20,20 0 0 1 820,1955 H80 A20,20 0 0 1 60,1935 V1390 A20,20 0 0 1 80,1370 Z"/>
+
+  <!-- Top accents -->
+  <rect x="60" y="52" width="44" height="8" rx="4" fill="#4285F4"/>
+  <rect x="114" y="52" width="44" height="8" rx="4" fill="#EA4335"/>
+  <rect x="168" y="52" width="44" height="8" rx="4" fill="#FBBC05"/>
+  <rect x="222" y="52" width="44" height="8" rx="4" fill="#34A853"/>
+  <text x="840" y="64" text-anchor="end" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" fill="#9CA3AF" letter-spacing="2">GSA EDITION</text>
+
+  <!-- Subtle dark borders -->
+  <rect x="60" y="120" width="780" height="585" rx="20" fill="none" stroke="#374151" stroke-width="3"/>
+  <rect x="60" y="745" width="780" height="585" rx="20" fill="none" stroke="#374151" stroke-width="3"/>
+  <rect x="60" y="1370" width="780" height="585" rx="20" fill="none" stroke="#374151" stroke-width="3"/>
+
+  <!-- Bottom dark branding -->
+  <text x="450" y="2046" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="34" font-weight="800" fill="#F9FAFB">Google Student Ambassador</text>
+  <circle cx="384" cy="2094" r="10" fill="#4285F4"/>
+  <circle cx="428" cy="2094" r="10" fill="#EA4335"/>
+  <circle cx="472" cy="2094" r="10" fill="#FBBC05"/>
+  <circle cx="516" cy="2094" r="10" fill="#34A853"/>
+</svg>

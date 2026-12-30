@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 2160" width="900" height="2160">
+  <!-- Soft slate strip with 3 cutouts -->
+  <path fill="#F8FAFC" fill-rule="evenodd" d="M0,0 H900 V2160 H0 Z M80,120 H820 A20,20 0 0 1 840,140 V685 A20,20 0 0 1 820,705 H80 A20,20 0 0 1 60,685 V140 A20,20 0 0 1 80,120 Z M80,745 H820 A20,20 0 0 1 840,765 V1310 A20,20 0 0 1 820,1330 H80 A20,20 0 0 1 60,1310 V765 A20,20 0 0 1 80,745 Z M80,1370 H820 A20,20 0 0 1 840,1390 V1935 A20,20 0 0 1 820,1955 H80 A20,20 0 0 1 60,1935 V1390 A20,20 0 0 1 80,1370 Z"/>
+
+  <!-- Geometric Google accents -->
+  <path d="M0,0 H160 L0,160 Z" fill="#4285F4" opacity="0.16"/>
+  <path d="M900,0 H740 L900,160 Z" fill="#EA4335" opacity="0.16"/>
+  <circle cx="840" cy="2080" r="120" fill="#FBBC05" opacity="0.18"/>
+  <circle cx="60" cy="2100" r="100" fill="#34A853" opacity="0.16"/>
+
+  <!-- Colored borders per slot -->
+  <rect x="60" y="120" width="780" height="585" rx="20" fill="none" stroke="#4285F4" stroke-width="5"/>
+  <rect x="60" y="745" width="780" height="585" rx="20" fill="none" stroke="#EA4335" stroke-width="5"/>
+  <rect x="60" y="1370" width="780" height="585" rx="20" fill="none" stroke="#34A853" stroke-width="5"/>
+
+  <!-- Top badge -->
+  <rect x="285" y="34" width="330" height="50" rx="25" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <circle cx="322" cy="59" r="7" fill="#4285F4"/>
+  <circle cx="344" cy="59" r="7" fill="#EA4335"/>
+  <circle cx="366" cy="59" r="7" fill="#FBBC05"/>
+  <circle cx="388" cy="59" r="7" fill="#34A853"/>
+  <text x="410" y="66" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="800" fill="#0F172A">GSA MOMENTS</text>
+
+  <!-- Bottom branding -->
+  <text x="450" y="2048" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="36" font-weight="800" fill="#0F172A">Google Student Ambassador</text>
+  <rect x="310" y="2070" width="66" height="6" rx="3" fill="#4285F4"/>
+  <rect x="382" y="2070" width="66" height="6" rx="3" fill="#EA4335"/>
+  <rect x="454" y="2070" width="66" height="6" rx="3" fill="#FBBC05"/>
+  <rect x="526" y="2070" width="66" height="6" rx="3" fill="#34A853"/>
+  <text x="450" y="2116" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="600" fill="#475569">Build • Connect • Inspire</text>
+</svg>

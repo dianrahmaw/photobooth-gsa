@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <!-- Dark sleek base with transparent cutout -->
+  <path fill="#111827" fill-rule="evenodd" d="M0,0 H1080 V1350 H0 Z M84,84 H996 A24,24 0 0 1 1020,108 V1102 A24,24 0 0 1 996,1126 H84 A24,24 0 0 1 60,1102 V108 A24,24 0 0 1 84,84 Z"/>
+
+  <!-- Subtle dark inner border -->
+  <rect x="60" y="84" width="960" height="1042" rx="24" fill="none" stroke="#374151" stroke-width="3"/>
+
+  <!-- Top minimal Google 4-color bar -->
+  <rect x="60" y="34" width="48" height="8" rx="4" fill="#4285F4"/>
+  <rect x="118" y="34" width="48" height="8" rx="4" fill="#EA4335"/>
+  <rect x="176" y="34" width="48" height="8" rx="4" fill="#FBBC05"/>
+  <rect x="234" y="34" width="48" height="8" rx="4" fill="#34A853"/>
+  <text x="1020" y="46" text-anchor="end" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="600" fill="#9CA3AF" letter-spacing="2">GSA EDITION</text>
+
+  <!-- Bottom dark mode branding -->
+  <text x="60" y="1216" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="38" font-weight="800" fill="#F9FAFB" letter-spacing="-0.5">Google Student Ambassador</text>
+  <text x="60" y="1260" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="500" fill="#9CA3AF" letter-spacing="1.2">OFFICIAL PHOTOBOOTH</text>
+
+  <!-- Right 4-color dots -->
+  <circle cx="924" cy="1228" r="11" fill="#4285F4"/>
+  <circle cx="956" cy="1228" r="11" fill="#EA4335"/>
+  <circle cx="988" cy="1228" r="11" fill="#FBBC05"/>
+  <circle cx="1020" cy="1228" r="11" fill="#34A853"/>
+</svg>
