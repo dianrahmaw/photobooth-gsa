@@ -43,10 +43,10 @@ export default function CustomFrameModal({ isOpen, onClose, onAddFrame }) {
       setPreviewUrl(processedUrl);
       if (!name.trim()) {
         const cleanFileName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
-        setName(cleanFileName.slice(0, 28) || 'Frame Custom');
+        setName(cleanFileName.slice(0, 28) || 'Custom Frame');
       }
     } catch (err) {
-      setError(err.message || 'Gagal memproses file frame.');
+      setError(err.message || 'Could not process the frame file.');
     } finally {
       setIsProcessing(false);
     }
@@ -62,11 +62,11 @@ export default function CustomFrameModal({ isOpen, onClose, onAddFrame }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!previewUrl) {
-      setError('Silakan upload gambar frame (PNG transparan / SVG) terlebih dahulu.');
+      setError('Please upload a frame image (transparent PNG or SVG) first.');
       return;
     }
 
-    const finalName = name.trim() || 'Frame Custom';
+    const finalName = name.trim() || 'Custom Frame';
     const newFrame = {
       id: `custom-${Date.now()}`,
       name: finalName,
@@ -84,30 +84,30 @@ export default function CustomFrameModal({ isOpen, onClose, onAddFrame }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060f1c]/75 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#07101d]/80 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="custom-frame-title"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/15 bg-gradient-to-b from-[#102544] to-[#0b192c] p-5 text-white shadow-2xl sm:p-6"
+        className="relative max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#223654] bg-[#15253d] p-5 text-[#f4f7fb] sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h3 id="custom-frame-title" className="font-display text-lg font-bold text-white">
-              Tambah Frame Photo Strip
+            <h3 id="custom-frame-title" className="font-display text-lg font-semibold text-[#f4f7fb]">
+              Add custom frame
             </h3>
-            <p className="mt-0.5 text-xs text-sky-200/75">
-              Upload desain frame buatanmu (PNG transparan / SVG) untuk langsung dipakai otomatis.
+            <p className="mt-0.5 text-xs text-[#b8c7dc]">
+              Upload a transparent PNG or SVG frame design to use right away.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sky-200/70 transition hover:bg-white/10 hover:text-white"
-            aria-label="Tutup"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#b8c7dc] transition-colors hover:bg-[#1d314f] hover:text-[#f4f7fb]"
+            aria-label="Close"
           >
             <X className="h-4 w-4" />
           </button>
@@ -115,27 +115,27 @@ export default function CustomFrameModal({ isOpen, onClose, onAddFrame }) {
 
         <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-4">
           {/* Template Guide Helper */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/12 bg-white/6 px-3.5 py-2.5">
-            <div className="text-[11px] text-sky-100">
-              <span className="font-bold text-white">Edit manual di Canva / Figma?</span>
-              <p className="text-sky-200/75">
-                Ukuran Strip: {stripLayout.width} × {stripLayout.height} px (3 lubang foto 4:3).
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#223654] bg-[#122136] px-3.5 py-2.5">
+            <div className="text-xs text-[#f4f7fb]">
+              <span className="font-semibold">Designing in Canva or Figma?</span>
+              <p className="text-[#b8c7dc]">
+                Strip size: {stripLayout.width} × {stripLayout.height} px (3 photo slots, 4:3).
               </p>
             </div>
             <button
               type="button"
               onClick={downloadFrameGuideTemplate}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-sky-300/30 bg-[#38bdf8]/15 px-2.5 py-1.5 text-[11px] font-bold text-sky-100 transition hover:bg-[#38bdf8]/25 active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#2c4468] bg-[#15253d] px-2.5 py-1.5 text-xs font-medium text-[#f4f7fb] transition-colors hover:bg-[#1d314f]"
             >
-              <Download className="h-3.5 w-3.5 text-[#38bdf8]" />
-              <span>Template SVG</span>
+              <Download className="h-3.5 w-3.5 text-[#4ba3e3]" />
+              <span>Download SVG template</span>
             </button>
           </div>
 
           {/* Upload / Dropzone + Live Preview */}
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-sky-100">
-              Upload File Frame (PNG Transparan / SVG)
+            <label className="mb-1.5 block text-xs font-semibold text-[#f4f7fb]">
+              Frame file (transparent PNG or SVG)
             </label>
 
             <input
@@ -159,37 +159,31 @@ export default function CustomFrameModal({ isOpen, onClose, onAddFrame }) {
                 onDragLeave={() => setIsDragging(false)}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-8 text-center transition ${
+                className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-4 py-8 text-center transition-colors ${
                   isDragging
-                    ? 'border-[#38bdf8] bg-[#38bdf8]/15'
-                    : 'border-white/20 bg-white/5 hover:border-sky-300/40 hover:bg-white/10'
+                    ? 'border-[#4ba3e3] bg-[#4ba3e3]/10'
+                    : 'border-[#2c4468] bg-[#122136] hover:border-[#4ba3e3]/70 hover:bg-[#1a2d49]'
                 }`}
               >
-                <div className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/10">
-                  <Upload className="h-5 w-5 text-[#38bdf8]" />
+                <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-lg border border-[#223654] bg-[#15253d]">
+                  <Upload className="h-4.5 w-4.5 text-[#4ba3e3]" />
                 </div>
-                <p className="text-xs font-bold text-white">
-                  {isProcessing ? 'Memproses gambar...' : 'Klik untuk pilih file atau drag & drop'}
+                <p className="text-xs font-semibold text-[#f4f7fb]">
+                  {isProcessing ? 'Processing image...' : 'Click to choose a file or drag it here'}
                 </p>
-                <p className="mt-1 text-[11px] text-sky-200/70">
-                  Format PNG (transparan) atau SVG • {stripLayout.width}×{stripLayout.height}px
+                <p className="mt-1 text-xs text-[#b8c7dc]">
+                  Transparent PNG or SVG ({stripLayout.width} × {stripLayout.height} px)
                 </p>
               </div>
             ) : (
-              <div className="flex flex-col items-center gap-3 rounded-2xl border border-white/12 bg-white/5 p-4">
-                <div
-                  className="relative aspect-[1/3] h-60 overflow-hidden rounded-xl border border-white/20 shadow-lg"
-                  style={{
-                    backgroundImage:
-                      'linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #bae6fd 100%)',
-                  }}
-                >
-                  <div className="absolute inset-0 flex items-center justify-center text-[11px] font-bold text-[#0b192c]/60">
-                    Area Foto
+              <div className="flex flex-col items-center gap-3 rounded-lg border border-[#223654] bg-[#122136] p-4">
+                <div className="relative aspect-[1/3] h-60 overflow-hidden rounded-md border border-[#223654] bg-[#1d314f]">
+                  <div className="absolute inset-0 flex items-center justify-center text-xs font-medium text-[#b8c7dc]">
+                    Photo area
                   </div>
                   <img
                     src={previewUrl}
-                    alt="Preview frame custom"
+                    alt="Custom frame preview"
                     className="relative z-10 h-full w-full object-contain"
                   />
                 </div>
@@ -197,10 +191,10 @@ export default function CustomFrameModal({ isOpen, onClose, onAddFrame }) {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-sky-100 transition hover:bg-white/15"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#2c4468] bg-[#15253d] px-3 py-1.5 text-xs font-medium text-[#f4f7fb] transition-colors hover:bg-[#1d314f]"
                 >
                   <ImagePlus className="h-3.5 w-3.5" />
-                  <span>Ganti Gambar</span>
+                  <span>Change image</span>
                 </button>
               </div>
             )}
@@ -208,8 +202,8 @@ export default function CustomFrameModal({ isOpen, onClose, onAddFrame }) {
 
           {/* Frame Name Input */}
           <div>
-            <label htmlFor="custom-frame-name" className="mb-1.5 block text-xs font-bold text-sky-100">
-              Nama Frame
+            <label htmlFor="custom-frame-name" className="mb-1.5 block text-xs font-semibold text-[#f4f7fb]">
+              Frame name
             </label>
             <input
               id="custom-frame-name"
@@ -217,14 +211,14 @@ export default function CustomFrameModal({ isOpen, onClose, onAddFrame }) {
               maxLength={32}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Contoh: Gemini Voyage Official"
-              className="w-full rounded-xl border border-white/15 bg-white/8 px-3.5 py-2.5 text-sm font-medium text-white outline-none transition placeholder:text-sky-200/45 focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/25"
+              placeholder="Example: Gemini Voyage Official"
+              className="w-full rounded-md border border-[#2c4468] bg-[#0e1b2e] px-3 py-2.5 text-sm text-[#f4f7fb] outline-none placeholder:text-[#7f96b6] focus:border-[#4ba3e3]"
             />
           </div>
 
           {/* Error Banner */}
           {error && (
-            <div className="flex items-start gap-2 rounded-xl border border-red-400/30 bg-red-500/15 px-3 py-2.5 text-xs font-medium text-red-200">
+            <div className="flex items-start gap-2 rounded-md border border-red-400/30 bg-red-500/10 px-3 py-2.5 text-xs font-medium text-red-200">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -235,17 +229,17 @@ export default function CustomFrameModal({ isOpen, onClose, onAddFrame }) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl px-4 py-2.5 text-xs font-bold text-sky-200/80 transition hover:bg-white/10 hover:text-white"
+              className="rounded-md px-4 py-2 text-xs font-medium text-[#b8c7dc] transition-colors hover:bg-[#1d314f] hover:text-[#f4f7fb]"
             >
-              Batal
+              Cancel
             </button>
             <button
               type="submit"
               disabled={!previewUrl || isProcessing}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#0ea5e9] px-5 py-2.5 text-xs font-extrabold text-[#0b192c] shadow-sm shadow-sky-400/20 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-600 disabled:to-slate-600 disabled:text-slate-300"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#4ba3e3] px-5 py-2 text-xs font-semibold text-[#0e1b2e] transition-colors hover:bg-[#5eb0ec] disabled:cursor-not-allowed disabled:bg-[#223654] disabled:text-[#7f96b6]"
             >
               <Check className="h-4 w-4" />
-              <span>Simpan & Pakai Frame</span>
+              <span>Save frame</span>
             </button>
           </div>
         </form>

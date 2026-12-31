@@ -1,19 +1,74 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 2700" width="900" height="2700">
-  <!-- Deep Navy Minimal strip (1:3 for exact 4R 2-strip) with 3 cutouts -->
-  <path fill="#0b192c" fill-rule="evenodd" d="M0,0 H900 V2700 H0 Z M64,270 H836 A22,22 0 0 1 858,292 V860 A22,22 0 0 1 836,882 H64 A22,22 0 0 1 42,860 V292 A22,22 0 0 1 64,270 Z M64,972 H836 A22,22 0 0 1 858,994 V1562 A22,22 0 0 1 836,1584 H64 A22,22 0 0 1 42,1562 V994 A22,22 0 0 1 64,972 Z M64,1674 H836 A22,22 0 0 1 858,1696 V2264 A22,22 0 0 1 836,2286 H64 A22,22 0 0 1 42,2264 V1696 A22,22 0 0 1 64,1674 Z"/>
+  <defs>
+    <linearGradient id="mnCapTop" x1="0" y1="0" x2="100" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="mnMega" x1="0" y1="50" x2="100" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
 
-  <!-- Top minimal line & header -->
-  <rect x="42" y="96" width="816" height="5" rx="2.5" fill="#173a6e"/>
-  <rect x="42" y="96" width="236" height="5" rx="2.5" fill="#38bdf8"/>
-  <text x="42" y="158" font-family="Space Grotesk, Plus Jakarta Sans, sans-serif" font-size="25" font-weight="700" fill="#7dd3fc" letter-spacing="3.2">GEMINI VOYAGE</text>
-  <text x="858" y="158" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="600" fill="#94a3b8" letter-spacing="2.2">GSA EDITION</text>
+  <!-- Deep Navy Minimal strip (1:3 for exact 4R 2-strip) with 3 smaller, spacious 4:3 cutouts -->
+  <path fill="#071122" fill-rule="evenodd" d="M0,0 H900 V2700 H0 Z M120,330 H780 A24,24 0 0 1 804,354 V837 A24,24 0 0 1 780,861 H120 A24,24 0 0 1 96,837 V354 A24,24 0 0 1 120,330 Z M120,1005 H780 A24,24 0 0 1 804,1029 V1512 A24,24 0 0 1 780,1536 H120 A24,24 0 0 1 96,1512 V1029 A24,24 0 0 1 120,1005 Z M120,1680 H780 A24,24 0 0 1 804,1704 V2187 A24,24 0 0 1 780,2211 H120 A24,24 0 0 1 96,2187 V1704 A24,24 0 0 1 120,1680 Z"/>
+
+  <!-- Top minimal line & centered header (deep navy #071122 — bright light text) -->
+  <rect x="96" y="100" width="708" height="4" rx="2" fill="#173a6e"/>
+  <rect x="96" y="100" width="220" height="4" rx="2" fill="#38bdf8"/>
+  <text x="450" y="168" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="28" font-weight="600" fill="#93c5fd" letter-spacing="1.2">Google Student Ambassador</text>
+  <text x="450" y="222" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="36" font-weight="700" fill="#f8fafc" letter-spacing="0.8">Batch 2 · 2026</text>
 
   <!-- Subtle slot borders -->
-  <rect x="42" y="270" width="816" height="612" rx="22" fill="none" stroke="#1e3a5f" stroke-width="3"/>
-  <rect x="42" y="972" width="816" height="612" rx="22" fill="none" stroke="#1e3a5f" stroke-width="3"/>
-  <rect x="42" y="1674" width="816" height="612" rx="22" fill="none" stroke="#1e3a5f" stroke-width="3"/>
+  <rect x="96" y="330" width="708" height="531" rx="24" fill="none" stroke="#1e3a5f" stroke-width="3"/>
+  <rect x="96" y="1005" width="708" height="531" rx="24" fill="none" stroke="#1e3a5f" stroke-width="3"/>
+  <rect x="96" y="1680" width="708" height="531" rx="24" fill="none" stroke="#1e3a5f" stroke-width="3"/>
 
-  <!-- Bottom center minimal branding -->
-  <text x="450" y="2478" text-anchor="middle" font-family="Space Grotesk, Plus Jakarta Sans, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">Gemini Voyage</text>
-  <text x="450" y="2528" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="23" font-weight="600" fill="#38bdf8" letter-spacing="2.2">GOOGLE STUDENT AMBASSADOR</text>
+  <!-- Minimal subtle campus charms -->
+  <g transform="translate(44, 212) rotate(-14)">
+    <path d="M22,38 L66,38 L63,56 C63,62 53,66 44,66 C35,66 25,62 25,56 Z" fill="#1e40af"/>
+    <path d="M44,12 L86,31 L44,50 L2,31 Z" fill="url(#mnCapTop)" stroke="#93c5fd" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M44,31 L72,38 L72,58" stroke="#fcd34d" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="68" y="56" width="8" height="14" rx="3" fill="#fcd34d"/>
+  </g>
+  <g transform="translate(106, 878) rotate(-10)">
+    <path d="M36,8 C21,8 11,19 11,33 C11,43 17,49 22,55 C24,57 25,60 26,62 H46 C47,60 48,57 50,55 C55,49 61,43 61,33 C61,19 51,8 36,8 Z" fill="#1e293b" stroke="#7dd3fc" stroke-width="2"/>
+    <path d="M36,20 L39,30 L49,33 L39,36 L36,46 L33,36 L23,33 L33,30 Z" fill="#fef08a"/>
+    <rect x="25" y="62" width="22" height="6" rx="3" fill="#64748b"/>
+  </g>
+  <g transform="translate(682, 888) rotate(8)">
+    <path d="M6,20 L52,32 L98,20 L95,60 L52,70 L9,60 Z" fill="#1e3a8a"/>
+    <path d="M12,14 C27,10 41,16 52,27 V62 C41,54 27,48 12,53 Z" fill="#e2e8f0"/>
+    <path d="M92,14 C77,10 63,16 52,27 V62 C63,54 77,48 92,53 Z" fill="#cbd5e1"/>
+  </g>
+  <text x="450" y="944" text-anchor="middle" font-family="Georgia, Palatino Linotype, Book Antiqua, serif" font-size="34" font-style="italic" fill="#bae6fd" letter-spacing="0.4">Rise &amp; Explore</text>
+
+  <g transform="translate(102, 1554)">
+    <ellipse cx="42" cy="84" rx="18" ry="5" fill="#475569"/>
+    <rect x="38" y="72" width="8" height="12" rx="3" fill="#94a3b8"/>
+    <path d="M54,10 C72,16 78,36 72,56 C66,69 52,74 36,71" fill="none" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="40" cy="40" r="27" fill="#059669" stroke="#6ee7b7" stroke-width="1.8"/>
+    <path d="M24,26 C30,22 38,24 40,30 C42,36 34,40 31,46 C28,50 22,46 21,38 Z" fill="#a7f3d0" fill-opacity="0.58"/>
+  </g>
+  <g transform="translate(686, 1558) rotate(-8)">
+    <path d="M32,48 L39,74 C40,77 45,78 48,75 C50,73 50,70 49,68 L44,46 Z" fill="url(#mnMega)"/>
+    <path d="M16,38 C16,32 20,28 25,27 L68,13 C72,11 77,14 78,19 L87,50 C89,55 86,59 81,60 L34,53 C24,52 16,46 16,38 Z" fill="url(#mnMega)"/>
+    <path d="M34,24 L42,54" stroke="#e2e8f0" stroke-width="4.5" stroke-linecap="round"/>
+    <ellipse cx="80" cy="36" rx="9" ry="22" transform="rotate(-16 80 36)" fill="#064e3b" stroke="#7dd3fc" stroke-width="2"/>
+  </g>
+  <text x="450" y="1618" text-anchor="middle" font-family="Georgia, Palatino Linotype, Book Antiqua, serif" font-size="32" font-style="italic" fill="#bae6fd" letter-spacing="0.4">Capture the Moment</text>
+
+  <!-- Subtle Google-inspired micro dots above footer -->
+  <g transform="translate(410, 2306)">
+    <circle cx="0" cy="0" r="6" fill="#4285F4"/>
+    <circle cx="26" cy="0" r="6" fill="#EA4335"/>
+    <circle cx="52" cy="0" r="6" fill="#FBBC05"/>
+    <circle cx="78" cy="0" r="6" fill="#34A853"/>
+  </g>
+
+  <!-- Bottom Keepsake Event Identity (bright white & sky text on deep navy #071122) -->
+  <text x="450" y="2362" text-anchor="middle" font-family="Georgia, Palatino Linotype, Book Antiqua, serif" font-size="32" font-style="italic" fill="#7dd3fc" letter-spacing="0.6">I was part of</text>
+  <text x="450" y="2446" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff" letter-spacing="-1.2">Gemini Voyage 2026</text>
+  <line x1="250" y1="2484" x2="650" y2="2484" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="450" y="2538" text-anchor="middle" font-family="Georgia, Palatino Linotype, Book Antiqua, serif" font-size="31" font-style="italic" fill="#e2e8f0" letter-spacing="0.3">Explore English. Capture Your Journey.</text>
 </svg>

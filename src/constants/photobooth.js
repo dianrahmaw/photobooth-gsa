@@ -2,16 +2,16 @@ export const LAYOUTS = {
   strip: {
     id: 'strip',
     label: 'Photo Strip',
-    shortLabel: '3 Foto Strip',
+    shortLabel: '3-Shot Strip',
     shots: 3,
     // Exact 1:3 ratio (50mm x 150mm) so 2 side-by-side strips form exact 2:3 4R (100mm x 150mm / 1800x2700px)
     width: 900,
     height: 2700,
     previewAspect: 'aspect-[4/3]',
     slots: [
-      { x: 42, y: 270, width: 816, height: 612 },
-      { x: 42, y: 972, width: 816, height: 612 },
-      { x: 42, y: 1674, width: 816, height: 612 },
+      { x: 96, y: 330, width: 708, height: 531 },
+      { x: 96, y: 1005, width: 708, height: 531 },
+      { x: 96, y: 1680, width: 708, height: 531 },
     ],
   },
 };
@@ -20,7 +20,7 @@ export const FRAMES = [
   {
     id: 'voyage',
     name: 'Gemini Voyage',
-    description: 'Gradasi navy ke sky blue',
+    description: 'Deep navy to sky blue',
     accentColor: '#38bdf8',
     assets: {
       strip: '/frames/strip-voyage.svg',
@@ -29,7 +29,7 @@ export const FRAMES = [
   {
     id: 'voyage-sky',
     name: 'Sky Mist',
-    description: 'Biru muda cerah & clean',
+    description: 'Light, crisp sky blue',
     accentColor: '#7dd3fc',
     assets: {
       strip: '/frames/strip-voyage-sky.svg',
@@ -38,7 +38,7 @@ export const FRAMES = [
   {
     id: 'voyage-midnight',
     name: 'Deep Navy',
-    description: 'Gelap elegan & minimal',
+    description: 'Dark, clean, and minimal',
     accentColor: '#173a6e',
     assets: {
       strip: '/frames/strip-voyage-midnight.svg',
