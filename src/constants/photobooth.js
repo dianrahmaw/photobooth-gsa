@@ -4,13 +4,14 @@ export const LAYOUTS = {
     label: 'Photo Strip',
     shortLabel: '3 Foto Strip',
     shots: 3,
+    // Exact 1:3 ratio (50mm x 150mm) so 2 side-by-side strips form exact 2:3 4R (100mm x 150mm / 1800x2700px)
     width: 900,
-    height: 2160,
+    height: 2700,
     previewAspect: 'aspect-[4/3]',
     slots: [
-      { x: 58, y: 120, width: 784, height: 585 },
-      { x: 58, y: 745, width: 784, height: 585 },
-      { x: 58, y: 1370, width: 784, height: 585 },
+      { x: 42, y: 270, width: 816, height: 612 },
+      { x: 42, y: 972, width: 816, height: 612 },
+      { x: 42, y: 1674, width: 816, height: 612 },
     ],
   },
 };

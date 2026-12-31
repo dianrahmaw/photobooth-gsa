@@ -1,52 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 2160" width="900" height="2160">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 2700" width="900" height="2700">
   <defs>
-    <linearGradient id="voyageBg" x1="0" y1="0" x2="900" y2="2160" gradientUnits="userSpaceOnUse">
+    <linearGradient id="voyageBg" x1="0" y1="0" x2="900" y2="2700" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0b192c"/>
       <stop offset="52%" stop-color="#173a6e"/>
       <stop offset="100%" stop-color="#38bdf8"/>
     </linearGradient>
-    <linearGradient id="slotStroke" x1="60" y1="120" x2="840" y2="1955" gradientUnits="userSpaceOnUse">
+    <linearGradient id="slotStroke" x1="42" y1="270" x2="858" y2="2286" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65"/>
       <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.75"/>
     </linearGradient>
   </defs>
 
-  <!-- Main Gemini Voyage gradient frame with 3 transparent 4:3 cutouts -->
-  <path fill="url(#voyageBg)" fill-rule="evenodd" d="M0,0 H900 V2160 H0 Z M80,120 H820 A22,22 0 0 1 842,142 V683 A22,22 0 0 1 820,705 H80 A22,22 0 0 1 58,683 V142 A22,22 0 0 1 80,120 Z M80,745 H820 A22,22 0 0 1 842,767 V1308 A22,22 0 0 1 820,1330 H80 A22,22 0 0 1 58,1308 V767 A22,22 0 0 1 80,745 Z M80,1370 H820 A22,22 0 0 1 842,1392 V1933 A22,22 0 0 1 820,1955 H80 A22,22 0 0 1 58,1933 V1392 A22,22 0 0 1 80,1370 Z"/>
+  <!-- Main Gemini Voyage gradient frame (1:3 for exact 4R 2-strip) with 3 transparent 4:3 cutouts -->
+  <path fill="url(#voyageBg)" fill-rule="evenodd" d="M0,0 H900 V2700 H0 Z M64,270 H836 A22,22 0 0 1 858,292 V860 A22,22 0 0 1 836,882 H64 A22,22 0 0 1 42,860 V292 A22,22 0 0 1 64,270 Z M64,972 H836 A22,22 0 0 1 858,994 V1562 A22,22 0 0 1 836,1584 H64 A22,22 0 0 1 42,1562 V994 A22,22 0 0 1 64,972 Z M64,1674 H836 A22,22 0 0 1 858,1696 V2264 A22,22 0 0 1 836,2286 H64 A22,22 0 0 1 42,2264 V1696 A22,22 0 0 1 64,1674 Z"/>
 
   <!-- Subtle starry dots & flight path on top -->
-  <path d="M58,76 Q260,34 430,66 T825,52" fill="none" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round"/>
+  <path d="M46,162 Q260,96 440,148 T836,128" fill="none" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round"/>
 
   <!-- Top Header -->
-  <g transform="translate(62, 42)">
+  <g transform="translate(52, 118)">
     <!-- Mini origami paper plane -->
-    <path d="M44,8 L4,22 L18,28 L44,8 Z" fill="#FFFFFF"/>
-    <path d="M44,8 L18,28 L21,40 L28,31 L44,8 Z" fill="#38bdf8"/>
-    <path d="M44,8 L28,31 L38,39 L44,8 Z" fill="#bae6fd"/>
-    <text x="60" y="31" font-family="Space Grotesk, Plus Jakarta Sans, sans-serif" font-size="25" font-weight="700" fill="#E0F2FE" letter-spacing="3.5">CAPTURE THE MOMENT</text>
+    <path d="M46,8 L4,23 L19,29 L46,8 Z" fill="#FFFFFF"/>
+    <path d="M46,8 L19,29 L22,42 L29,33 L46,8 Z" fill="#38bdf8"/>
+    <path d="M46,8 L29,33 L40,41 L46,8 Z" fill="#bae6fd"/>
+    <text x="64" y="33" font-family="Space Grotesk, Plus Jakarta Sans, sans-serif" font-size="27" font-weight="700" fill="#E0F2FE" letter-spacing="3.8">CAPTURE THE MOMENT</text>
   </g>
 
   <!-- Gemini sparkle top right -->
-  <path d="M824,42 L827.5,53.5 L839,57 L827.5,60.5 L824,72 L820.5,60.5 L809,57 L820.5,53.5 Z" fill="#38bdf8"/>
+  <path d="M834,116 L838,129 L851,133 L838,137 L834,150 L830,137 L817,133 L830,129 Z" fill="#38bdf8"/>
 
   <!-- Clean inner borders around photo slots -->
-  <rect x="58" y="120" width="784" height="585" rx="22" fill="none" stroke="url(#slotStroke)" stroke-width="2.5"/>
-  <rect x="58" y="745" width="784" height="585" rx="22" fill="none" stroke="url(#slotStroke)" stroke-width="2.5"/>
-  <rect x="58" y="1370" width="784" height="585" rx="22" fill="none" stroke="url(#slotStroke)" stroke-width="2.5"/>
+  <rect x="42" y="270" width="816" height="612" rx="22" fill="none" stroke="url(#slotStroke)" stroke-width="2.5"/>
+  <rect x="42" y="972" width="816" height="612" rx="22" fill="none" stroke="url(#slotStroke)" stroke-width="2.5"/>
+  <rect x="42" y="1674" width="816" height="612" rx="22" fill="none" stroke="url(#slotStroke)" stroke-width="2.5"/>
 
   <!-- Bottom Gemini Voyage Branding -->
-  <g transform="translate(62, 1998)">
+  <g transform="translate(56, 2418)">
     <!-- Origami paper plane emblem -->
-    <g transform="translate(0, 12)">
-      <path d="M62,6 L6,28 L26,36 L62,6 Z" fill="#FFFFFF"/>
-      <path d="M62,6 L26,36 L30,54 L40,41 L62,6 Z" fill="#0b192c" fill-opacity="0.75"/>
-      <path d="M62,6 L40,41 L54,52 L62,6 Z" fill="#e0f2fe"/>
+    <g transform="translate(0, 14)">
+      <path d="M68,6 L6,30 L28,39 L68,6 Z" fill="#FFFFFF"/>
+      <path d="M68,6 L28,39 L33,59 L44,45 L68,6 Z" fill="#0b192c" fill-opacity="0.75"/>
+      <path d="M68,6 L44,45 L59,57 L68,6 Z" fill="#e0f2fe"/>
     </g>
 
-    <text x="82" y="48" font-family="Space Grotesk, Plus Jakarta Sans, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF" letter-spacing="-0.8">Gemini Voyage</text>
-    <text x="84" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="23" font-weight="600" fill="#E0F2FE" letter-spacing="1.8">GOOGLE STUDENT AMBASSADOR</text>
+    <text x="90" y="54" font-family="Space Grotesk, Plus Jakarta Sans, sans-serif" font-size="54" font-weight="700" fill="#FFFFFF" letter-spacing="-0.8">Gemini Voyage</text>
+    <text x="92" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="25" font-weight="600" fill="#E0F2FE" letter-spacing="2">GOOGLE STUDENT AMBASSADOR</text>
   </g>
 
   <!-- Subtle right sparkle -->
-  <path d="M826,2042 L829.5,2053.5 L841,2057 L829.5,2060.5 L826,2072 L822.5,2060.5 L811,2057 L822.5,2053.5 Z" fill="#FFFFFF" fill-opacity="0.9"/>
+  <path d="M836,2468 L840,2481 L853,2485 L840,2489 L836,2502 L832,2489 L819,2485 L832,2481 Z" fill="#FFFFFF" fill-opacity="0.9"/>
 </svg>

@@ -47,12 +47,17 @@ export function processUploadedFrameFile(file) {
 
       const img = new Image();
       img.onload = () => {
+        // Preserve natural height ratio for legacy 900x2160 custom frames so cutouts stay aligned
+        const naturalRatio = img.naturalWidth > 0 ? img.naturalHeight / img.naturalWidth : 3;
+        const targetHeight =
+          naturalRatio < 2.7 ? Math.round(layout.width * naturalRatio) : layout.height;
+
         const canvas = document.createElement('canvas');
         canvas.width = layout.width;
-        canvas.height = layout.height;
+        canvas.height = targetHeight;
         const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, layout.width, layout.height);
-        ctx.drawImage(img, 0, 0, layout.width, layout.height);
+        ctx.clearRect(0, 0, layout.width, targetHeight);
+        ctx.drawImage(img, 0, 0, layout.width, targetHeight);
         resolve(canvas.toDataURL('image/png'));
       };
       img.onerror = () => reject(new Error('Gambar tidak valid atau rusak.'));
@@ -65,14 +70,14 @@ export function processUploadedFrameFile(file) {
 
 export function downloadFrameGuideTemplate() {
   const layout = LAYOUTS.strip;
-  const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 2160" width="900" height="2160">
-  <!-- Template Photo Strip Gemini Voyage (900 x 2160 px) -->
-  <path fill="#0b192c" fill-rule="evenodd" d="M0,0 H900 V2160 H0 Z M80,120 H820 A22,22 0 0 1 842,142 V683 A22,22 0 0 1 820,705 H80 A22,22 0 0 1 58,683 V142 A22,22 0 0 1 80,120 Z M80,745 H820 A22,22 0 0 1 842,767 V1308 A22,22 0 0 1 820,1330 H80 A22,22 0 0 1 58,1308 V767 A22,22 0 0 1 80,745 Z M80,1370 H820 A22,22 0 0 1 842,1392 V1933 A22,22 0 0 1 820,1955 H80 A22,22 0 0 1 58,1933 V1392 A22,22 0 0 1 80,1370 Z"/>
+  const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 2700" width="900" height="2700">
+  <!-- Template Photo Strip Gemini Voyage (900 x 2700 px — rasio 1:3 pas 2 strip di kertas 4R 100x150mm) -->
+  <path fill="#0b192c" fill-rule="evenodd" d="M0,0 H900 V2700 H0 Z M64,270 H836 A22,22 0 0 1 858,292 V860 A22,22 0 0 1 836,882 H64 A22,22 0 0 1 42,860 V292 A22,22 0 0 1 64,270 Z M64,972 H836 A22,22 0 0 1 858,994 V1562 A22,22 0 0 1 836,1584 H64 A22,22 0 0 1 42,1562 V994 A22,22 0 0 1 64,972 Z M64,1674 H836 A22,22 0 0 1 858,1696 V2264 A22,22 0 0 1 836,2286 H64 A22,22 0 0 1 42,2264 V1696 A22,22 0 0 1 64,1674 Z"/>
   <!-- Garis bantu 3 slot foto (biarkan bagian dalam transparan saat export PNG) -->
-  <rect x="58" y="120" width="784" height="585" rx="22" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="14 10"/>
-  <rect x="58" y="745" width="784" height="585" rx="22" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="14 10"/>
-  <rect x="58" y="1370" width="784" height="585" rx="22" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="14 10"/>
-  <text x="450" y="2070" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#e0f2fe">Gemini Voyage • Area Desain (900 × 2160 px)</text>
+  <rect x="42" y="270" width="816" height="612" rx="22" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="14 10"/>
+  <rect x="42" y="972" width="816" height="612" rx="22" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="14 10"/>
+  <rect x="42" y="1674" width="816" height="612" rx="22" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="14 10"/>
+  <text x="450" y="2500" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#e0f2fe">Gemini Voyage • Area Desain (900 × 2700 px)</text>
 </svg>`;
 
   const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });

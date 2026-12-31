@@ -178,7 +178,7 @@ export default function CustomFrameModal({ isOpen, onClose, onAddFrame }) {
             ) : (
               <div className="flex flex-col items-center gap-3 rounded-2xl border border-white/12 bg-white/5 p-4">
                 <div
-                  className="relative aspect-[5/12] h-56 overflow-hidden rounded-xl border border-white/20 shadow-lg"
+                  className="relative aspect-[1/3] h-60 overflow-hidden rounded-xl border border-white/20 shadow-lg"
                   style={{
                     backgroundImage:
                       'linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #bae6fd 100%)',

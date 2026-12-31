@@ -526,7 +526,7 @@ export default function CameraPage({
         </section>
       </div>
 
-      {/* Custom Frame Upload Modal (Strip-only 900x2160) */}
+      {/* Custom Frame Upload Modal (Strip-only 900x2700, 1:3) */}
       <CustomFrameModal
         isOpen={showCustomFrameModal}
         onClose={() => setShowCustomFrameModal(false)}

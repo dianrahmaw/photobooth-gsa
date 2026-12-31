@@ -1,34 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 2160" width="900" height="2160">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 2700" width="900" height="2700">
   <defs>
-    <linearGradient id="skyMistBg" x1="0" y1="0" x2="900" y2="2160" gradientUnits="userSpaceOnUse">
+    <linearGradient id="skyMistBg" x1="0" y1="0" x2="900" y2="2700" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#f0f9ff"/>
       <stop offset="55%" stop-color="#e0f2fe"/>
       <stop offset="100%" stop-color="#bae6fd"/>
     </linearGradient>
   </defs>
 
-  <!-- Light Sky Blue strip with 3 cutouts -->
-  <path fill="url(#skyMistBg)" fill-rule="evenodd" d="M0,0 H900 V2160 H0 Z M80,120 H820 A22,22 0 0 1 842,142 V683 A22,22 0 0 1 820,705 H80 A22,22 0 0 1 58,683 V142 A22,22 0 0 1 80,120 Z M80,745 H820 A22,22 0 0 1 842,767 V1308 A22,22 0 0 1 820,1330 H80 A22,22 0 0 1 58,1308 V767 A22,22 0 0 1 80,745 Z M80,1370 H820 A22,22 0 0 1 842,1392 V1933 A22,22 0 0 1 820,1955 H80 A22,22 0 0 1 58,1933 V1392 A22,22 0 0 1 80,1370 Z"/>
+  <!-- Light Sky Blue strip (1:3 for exact 4R 2-strip) with 3 cutouts -->
+  <path fill="url(#skyMistBg)" fill-rule="evenodd" d="M0,0 H900 V2700 H0 Z M64,270 H836 A22,22 0 0 1 858,292 V860 A22,22 0 0 1 836,882 H64 A22,22 0 0 1 42,860 V292 A22,22 0 0 1 64,270 Z M64,972 H836 A22,22 0 0 1 858,994 V1562 A22,22 0 0 1 836,1584 H64 A22,22 0 0 1 42,1562 V994 A22,22 0 0 1 64,972 Z M64,1674 H836 A22,22 0 0 1 858,1696 V2264 A22,22 0 0 1 836,2286 H64 A22,22 0 0 1 42,2264 V1696 A22,22 0 0 1 64,1674 Z"/>
 
   <!-- Top flight trail -->
-  <path d="M58,72 Q290,32 500,66 T840,56" fill="none" stroke="#173a6e" stroke-opacity="0.22" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round"/>
+  <path d="M46,158 Q290,94 500,148 T854,132" fill="none" stroke="#173a6e" stroke-opacity="0.22" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round"/>
 
   <!-- Top header -->
-  <text x="450" y="72" text-anchor="middle" font-family="Space Grotesk, Plus Jakarta Sans, sans-serif" font-size="24" font-weight="700" fill="#173a6e" letter-spacing="4">CAPTURE THE MOMENT</text>
+  <text x="450" y="150" text-anchor="middle" font-family="Space Grotesk, Plus Jakarta Sans, sans-serif" font-size="27" font-weight="700" fill="#173a6e" letter-spacing="4.2">CAPTURE THE MOMENT</text>
 
   <!-- Crisp navy borders -->
-  <rect x="58" y="120" width="784" height="585" rx="22" fill="none" stroke="#173a6e" stroke-opacity="0.22" stroke-width="2.5"/>
-  <rect x="58" y="745" width="784" height="585" rx="22" fill="none" stroke="#173a6e" stroke-opacity="0.22" stroke-width="2.5"/>
-  <rect x="58" y="1370" width="784" height="585" rx="22" fill="none" stroke="#173a6e" stroke-opacity="0.22" stroke-width="2.5"/>
+  <rect x="42" y="270" width="816" height="612" rx="22" fill="none" stroke="#173a6e" stroke-opacity="0.22" stroke-width="2.5"/>
+  <rect x="42" y="972" width="816" height="612" rx="22" fill="none" stroke="#173a6e" stroke-opacity="0.22" stroke-width="2.5"/>
+  <rect x="42" y="1674" width="816" height="612" rx="22" fill="none" stroke="#173a6e" stroke-opacity="0.22" stroke-width="2.5"/>
 
   <!-- Bottom branding -->
-  <g transform="translate(62, 1998)">
-    <g transform="translate(0, 12)">
-      <path d="M62,6 L6,28 L26,36 L62,6 Z" fill="#173a6e"/>
-      <path d="M62,6 L26,36 L30,54 L40,41 L62,6 Z" fill="#0b192c"/>
-      <path d="M62,6 L40,41 L54,52 L62,6 Z" fill="#38bdf8"/>
+  <g transform="translate(56, 2418)">
+    <g transform="translate(0, 14)">
+      <path d="M68,6 L6,30 L28,39 L68,6 Z" fill="#173a6e"/>
+      <path d="M68,6 L28,39 L33,59 L44,45 L68,6 Z" fill="#0b192c"/>
+      <path d="M68,6 L44,45 L59,57 L68,6 Z" fill="#38bdf8"/>
     </g>
-    <text x="82" y="48" font-family="Space Grotesk, Plus Jakarta Sans, sans-serif" font-size="48" font-weight="700" fill="#0b192c" letter-spacing="-0.8">Gemini Voyage</text>
-    <text x="84" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="23" font-weight="600" fill="#173a6e" letter-spacing="1.8">GOOGLE STUDENT AMBASSADOR</text>
+    <text x="90" y="54" font-family="Space Grotesk, Plus Jakarta Sans, sans-serif" font-size="54" font-weight="700" fill="#0b192c" letter-spacing="-0.8">Gemini Voyage</text>
+    <text x="92" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="25" font-weight="600" fill="#173a6e" letter-spacing="2">GOOGLE STUDENT AMBASSADOR</text>
   </g>
 </svg>

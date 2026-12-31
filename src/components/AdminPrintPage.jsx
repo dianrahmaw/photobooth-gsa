@@ -22,7 +22,7 @@ import {
   subscribePrintQueue,
   updatePrintStatus,
 } from '../utils/printQueue';
-import { downloadDataUrl } from '../utils/canvasRenderer';
+import { downloadDataUrl, render4RSheetDataUrl } from '../utils/canvasRenderer';
 import PrintSheet4R from './PrintSheet4R';
 
 function formatTime(isoString) {
@@ -44,6 +44,7 @@ export default function AdminPrintPage() {
   const [filterStatus, setFilterStatus] = useState('pending'); // pending | printed | all
   const [showCutGuide, setShowCutGuide] = useState(true);
   const [printingItem, setPrintingItem] = useState(null);
+  const [printingSheetUrl, setPrintingSheetUrl] = useState(null);
   const [busyId, setBusyId] = useState(null);
   const [showBoothQr, setShowBoothQr] = useState(false);
 
@@ -93,17 +94,26 @@ export default function AdminPrintPage() {
 
   const handlePrint4R = async (item) => {
     setPrintingItem(item);
+    setPrintingSheetUrl(null);
     setBusyId(item.id);
 
-    // Ensure the image is fully loaded before triggering browser print dialog
-    await new Promise((resolve) => {
-      const img = new Image();
-      img.onload = resolve;
-      img.onerror = resolve;
-      img.src = item.image_url;
-    });
+    // Pre-compose exact 2:3 4R canvas (1200 x 1800 px = 4in x 6in @ 300 DPI)
+    let readySheetUrl = null;
+    try {
+      readySheetUrl = await render4RSheetDataUrl(item.image_url, { showCutGuide });
+    } catch {
+      // Fallback to direct 2-strip <img> layout if image host blocks CORS canvas export
+      await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = resolve;
+        img.onerror = resolve;
+        img.src = item.image_url;
+      });
+    }
 
-    // Small tick so React mounts PrintSheet4R in DOM
+    setPrintingSheetUrl(readySheetUrl);
+
+    // Ensure the composed image / DOM portal finishes mounting before triggering print dialog
     await new Promise((resolve) => setTimeout(resolve, 120));
 
     window.print();
@@ -349,25 +359,25 @@ export default function AdminPrintPage() {
                     </span>
                   </div>
 
-                  {/* Mini 4R Preview (Shows 2 Identical Strips Side-by-Side!) */}
+                  {/* Mini 4R Preview (Exact 2:3 / 100×150mm — 2 Identical Strips Side-by-Side) */}
                   <div className="mb-4 flex flex-col items-center rounded-xl border border-white/12 bg-white/95 p-2.5 shadow-inner">
-                    <div className="relative grid aspect-[2/3] w-40 grid-cols-2 gap-0.5 bg-white">
+                    <div className="relative grid aspect-[2/3] w-40 grid-cols-2 gap-0 overflow-hidden bg-white p-0">
                       <img
                         src={item.image_url}
                         alt={`Strip 1 ${item.guest_name}`}
-                        className="h-full w-full object-contain"
+                        className="m-0 block h-full w-full object-fill p-0"
                       />
                       <img
                         src={item.image_url}
                         alt={`Strip 2 ${item.guest_name}`}
-                        className="h-full w-full object-contain"
+                        className="m-0 block h-full w-full object-fill p-0"
                       />
                       {showCutGuide && (
-                        <div className="pointer-events-none absolute inset-y-1 left-1/2 border-l border-dashed border-slate-400" />
+                        <div className="pointer-events-none absolute inset-y-0 left-1/2 border-l border-dashed border-slate-400" />
                       )}
                     </div>
                     <span className="mt-1.5 text-[10px] font-bold tracking-wide text-slate-500 uppercase">
-                      Preview 4R • 2 Strip Identik
+                      Preview 4R • 2 Strip Identik (4×6 in)
                     </span>
                   </div>
 
@@ -438,8 +448,12 @@ export default function AdminPrintPage() {
         )}
       </main>
 
-      {/* Hidden on screen, printed at exact 4in x 6in (4R) with 2 identical strips */}
-      <PrintSheet4R imageUrl={printingItem?.image_url} showCutGuide={showCutGuide} />
+      {/* Hidden on screen, printed at exact 4in x 6in (4R, 1200x1800px / 2:3) with 2 identical strips */}
+      <PrintSheet4R
+        sheetUrl={printingSheetUrl}
+        imageUrl={printingItem?.image_url}
+        showCutGuide={showCutGuide}
+      />
 
       {/* QR Code Modal for Booth Entrance (so participants can scan to open Photobooth) */}
       {showBoothQr && (

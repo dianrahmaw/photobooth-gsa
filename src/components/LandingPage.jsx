@@ -82,17 +82,17 @@ export default function LandingPage({ onStart, activeFrame }) {
           />
 
           {/* Photo Strip Showcase Card */}
-          <div className="voyage-glass-soft relative w-[210px] rotate-2 rounded-3xl p-2.5 shadow-2xl shadow-[#0b192c]/60 transition duration-500 hover:rotate-0 sm:w-[230px]">
-            <div className="relative aspect-[5/12] w-full overflow-hidden rounded-2xl bg-gradient-to-b from-sky-200/30 via-blue-300/20 to-sky-100/30">
+          <div className="voyage-glass-soft relative w-[196px] rotate-2 rounded-3xl p-2.5 shadow-2xl shadow-[#0b192c]/60 transition duration-500 hover:rotate-0 sm:w-[210px]">
+            <div className="relative aspect-[1/3] w-full overflow-hidden rounded-2xl bg-gradient-to-b from-sky-200/30 via-blue-300/20 to-sky-100/30">
               {/* Subtle placeholder mood behind 3 slots */}
-              <div className="absolute inset-0 flex flex-col justify-between px-4 py-8 text-center opacity-70">
-                <div className="flex h-24 items-center justify-center rounded-lg bg-white/15 text-[10px] font-semibold tracking-wider text-white/80 uppercase">
+              <div className="absolute inset-0 flex flex-col justify-between px-[4.7%] pt-[30%] pb-[46%] text-center opacity-70">
+                <div className="flex h-[30.4%] items-center justify-center rounded-lg bg-white/15 text-[10px] font-semibold tracking-wider text-white/80 uppercase">
                   Pose 01
                 </div>
-                <div className="flex h-24 items-center justify-center rounded-lg bg-white/15 text-[10px] font-semibold tracking-wider text-white/80 uppercase">
+                <div className="flex h-[30.4%] items-center justify-center rounded-lg bg-white/15 text-[10px] font-semibold tracking-wider text-white/80 uppercase">
                   Pose 02
                 </div>
-                <div className="flex h-24 items-center justify-center rounded-lg bg-white/15 text-[10px] font-semibold tracking-wider text-white/80 uppercase">
+                <div className="flex h-[30.4%] items-center justify-center rounded-lg bg-white/15 text-[10px] font-semibold tracking-wider text-white/80 uppercase">
                   Pose 03
                 </div>
               </div>
@@ -100,7 +100,7 @@ export default function LandingPage({ onStart, activeFrame }) {
               <img
                 src={activeFrame?.assets?.strip || '/frames/strip-voyage.svg'}
                 alt="Preview Strip Gemini Voyage"
-                className="relative z-10 h-full w-full object-cover"
+                className="relative z-10 h-full w-full object-fill"
               />
             </div>
           </div>
