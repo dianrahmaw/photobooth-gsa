@@ -15,7 +15,6 @@ import {
 import { FILTERS, LAYOUTS, TIMER_OPTIONS } from '../constants/photobooth';
 import { captureVideoFrame, renderFinalComposite } from '../utils/canvasRenderer';
 import CustomFrameModal from './CustomFrameModal';
-import { PaperPlaneIcon } from './PaperPlaneLogo';
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -69,7 +68,7 @@ export default function CameraPage({
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         setCameraStatus('error');
         setCameraError(
-          'Browser ini tidak mendukung akses kamera atau halaman tidak dibuka melalui HTTPS / localhost.'
+          'This browser does not support camera access, or the page is not served over HTTPS / localhost.'
         );
         return;
       }
@@ -100,13 +99,13 @@ export default function CameraPage({
         setCameraStatus('error');
         if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
           setCameraError(
-            'Izin kamera ditolak. Mohon izinkan akses kamera pada pengaturan browser lalu coba lagi.'
+            'Camera access was denied. Please allow camera permission in your browser settings and try again.'
           );
         } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
-          setCameraError('Kamera tidak ditemukan pada perangkat ini.');
+          setCameraError('No camera was found on this device.');
         } else {
           setCameraError(
-            'Gagal membuka kamera. Pastikan tidak ada aplikasi lain yang memakai kamera.'
+            'Could not open the camera. Make sure no other app is currently using it.'
           );
         }
       }
@@ -189,8 +188,8 @@ export default function CameraPage({
       if (!isMountedRef.current) return;
       onCaptureComplete(finalDataUrl);
     } catch (err) {
-      console.error('Gagal memproses foto:', err);
-      setCameraError('Terjadi kesalahan saat memproses foto. Silakan coba lagi.');
+      console.error('Failed to process photos:', err);
+      setCameraError('Something went wrong while creating your photo strip. Please try again.');
     } finally {
       if (isMountedRef.current) {
         setIsCapturing(false);
@@ -202,7 +201,7 @@ export default function CameraPage({
   };
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-4 pb-10 sm:px-6 md:py-6">
+    <main className="mx-auto w-full max-w-5xl px-4 py-5 pb-10 sm:px-6 md:py-6">
       {/* Mobile (<768px): 1 vertical column | Tablet & Desktop (>=768px): 2 side-by-side columns */}
       <div className="flex flex-col gap-5 md:grid md:grid-cols-12 md:items-start md:gap-8">
         {/* LEFT (Desktop) / TOP (Mobile): Live Camera & 3-Slot Strip Progress */}
@@ -215,12 +214,12 @@ export default function CameraPage({
                   type="button"
                   onClick={() => setMirrored((prev) => !prev)}
                   disabled={isCapturing}
-                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition active:scale-95 disabled:opacity-50 ${
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs font-medium transition-colors disabled:opacity-50 ${
                     mirrored
-                      ? 'border-[#38bdf8]/60 bg-[#38bdf8]/20 text-sky-100'
-                      : 'border-white/15 bg-white/8 text-sky-200/80 hover:bg-white/15'
+                      ? 'border-[#4ba3e3] bg-[#4ba3e3]/15 text-[#f4f7fb]'
+                      : 'border-[#223654] bg-[#15253d] text-[#b8c7dc] hover:bg-[#1d314f]'
                   }`}
-                  title="Flip / Mirror Kamera"
+                  title="Mirror camera"
                 >
                   <FlipHorizontal2 className="h-3.5 w-3.5" />
                   <span>Mirror</span>
@@ -230,27 +229,27 @@ export default function CameraPage({
                   type="button"
                   onClick={handleSwitchCamera}
                   disabled={isCapturing}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/8 px-3 py-2 text-xs font-semibold text-sky-100 transition hover:bg-white/15 active:scale-95 disabled:opacity-50"
-                  title="Ganti Kamera Depan / Belakang"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#223654] bg-[#15253d] px-3 py-2 text-xs font-medium text-[#f4f7fb] transition-colors hover:bg-[#1d314f] disabled:opacity-50"
+                  title="Switch front or rear camera"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
-                  <span>{facingMode === 'user' ? 'Depan' : 'Belakang'}</span>
+                  <span>{facingMode === 'user' ? 'Front' : 'Rear'}</span>
                 </button>
               </div>
 
               {/* Timer toggle */}
-              <div className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-white/8 p-1 backdrop-blur-md">
-                <Timer className="ml-1.5 h-3.5 w-3.5 text-sky-200/75" />
+              <div className="inline-flex items-center gap-1 rounded-md border border-[#223654] bg-[#15253d] p-1">
+                <Timer className="ml-1.5 h-3.5 w-3.5 text-[#b8c7dc]" />
                 {TIMER_OPTIONS.map((opt) => (
                   <button
                     key={opt.value}
                     type="button"
                     onClick={() => setTimerSeconds(opt.value)}
                     disabled={isCapturing}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition disabled:opacity-50 ${
+                    className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors disabled:opacity-50 ${
                       timerSeconds === opt.value
-                        ? 'bg-[#38bdf8] text-[#0b192c]'
-                        : 'text-sky-100/80 hover:bg-white/10'
+                        ? 'bg-[#4ba3e3] text-[#0e1b2e]'
+                        : 'text-[#b8c7dc] hover:bg-[#1d314f]'
                     }`}
                   >
                     {opt.label}
@@ -260,7 +259,7 @@ export default function CameraPage({
             </div>
 
             {/* Live Camera Viewport (4:3 matching strip photo slots) */}
-            <div className="relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/20 bg-[#07111f] shadow-2xl shadow-[#0b192c]/60">
+            <div className="relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#223654] bg-[#0a1424]">
               {/* Video Feed — playsInline & muted required for iOS Safari */}
               <video
                 ref={videoRef}
@@ -277,14 +276,14 @@ export default function CameraPage({
               {/* Active Strip Badge */}
               {cameraStatus === 'ready' && (
                 <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0b192c]/65 px-3 py-1 text-xs font-semibold text-sky-100 backdrop-blur-md">
-                    <PaperPlaneIcon className="h-3.5 w-3.5" />
-                    <span>Photo Strip • {activeFrame.name}</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#0e1b2e]/80 px-2.5 py-1 text-xs font-medium text-[#f4f7fb]">
+                    <Frame className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                    <span>{activeFrame.name}</span>
                   </span>
 
                   {isCapturing && (
-                    <span className="rounded-full bg-[#38bdf8] px-3 py-1 text-xs font-extrabold text-[#0b192c] shadow">
-                      Pose {currentShotIndex} / {activeLayout.shots}
+                    <span className="rounded-md bg-[#4ba3e3] px-2.5 py-1 text-xs font-semibold text-[#0e1b2e]">
+                      Pose {currentShotIndex} of {activeLayout.shots}
                     </span>
                   )}
                 </div>
@@ -292,56 +291,56 @@ export default function CameraPage({
 
               {/* Loading State */}
               {cameraStatus === 'loading' && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0b192c]/90 p-6 text-center text-white">
-                  <div className="mb-3 h-9 w-9 animate-spin rounded-full border-3 border-sky-200/20 border-t-[#38bdf8]" />
-                  <p className="text-sm font-semibold">Menyiapkan kamera...</p>
-                  <p className="mt-1 text-xs text-sky-200/70">
-                    Izinkan akses kamera pada popup browser
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0e1b2e] p-6 text-center text-[#f4f7fb]">
+                  <div className="mb-3 h-7 w-7 animate-spin rounded-full border-2 border-[#223654] border-t-[#4ba3e3]" />
+                  <p className="text-sm font-medium">Starting camera...</p>
+                  <p className="mt-1 text-xs text-[#b8c7dc]">
+                    Allow camera access to begin your photo journey.
                   </p>
                 </div>
               )}
 
               {/* Error State */}
               {cameraStatus === 'error' && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0b192c] p-6 text-center text-white">
-                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-500/15 text-red-400">
-                    <AlertCircle className="h-6 w-6" />
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0e1b2e] p-6 text-center text-[#f4f7fb]">
+                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg border border-red-400/25 bg-red-500/10 text-red-300">
+                    <AlertCircle className="h-5 w-5" />
                   </div>
-                  <p className="text-sm font-bold">Kamera Tidak Dapat Diakses</p>
-                  <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-sky-100/75">
+                  <p className="text-sm font-semibold">Camera unavailable</p>
+                  <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#b8c7dc]">
                     {cameraError}
                   </p>
                   <button
                     type="button"
                     onClick={() => startCamera(facingMode)}
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#38bdf8] px-4 py-2 text-xs font-bold text-[#0b192c] transition hover:brightness-110 active:scale-95"
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-[#4ba3e3] px-4 py-2 text-xs font-semibold text-[#0e1b2e] transition-colors hover:bg-[#5eb0ec]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
-                    <span>Coba Lagi</span>
+                    <span>Try again</span>
                   </button>
                 </div>
               )}
 
               {/* Countdown Overlay */}
               {countdown !== null && (
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[#0b192c]/35 backdrop-blur-[2px]">
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[#0e1b2e]/45">
                   <span
                     key={countdown}
-                    className="animate-countdown font-display text-8xl font-bold text-white drop-shadow-[0_4px_28px_rgba(56,189,248,0.65)] sm:text-9xl"
+                    className="animate-countdown font-display text-8xl font-bold text-[#f4f7fb] sm:text-9xl"
                   >
                     {countdown}
                   </span>
-                  <span className="mt-2 rounded-full border border-white/20 bg-[#0b192c]/65 px-3.5 py-1 text-xs font-semibold text-sky-100 backdrop-blur-md">
-                    Pose {currentShotIndex} dari {activeLayout.shots}
+                  <span className="mt-2 rounded-md border border-white/15 bg-[#0e1b2e]/80 px-3 py-1 text-xs font-medium text-[#f4f7fb]">
+                    Pose {currentShotIndex} of {activeLayout.shots}
                   </span>
                 </div>
               )}
 
               {/* Rendering Composite Overlay */}
               {isRendering && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0b192c]/80 text-white backdrop-blur-sm">
-                  <div className="mb-3 h-8 w-8 animate-spin rounded-full border-3 border-white/20 border-t-[#38bdf8]" />
-                  <p className="text-sm font-bold">Menyusun Photo Strip...</p>
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0e1b2e]/85 text-[#f4f7fb]">
+                  <div className="mb-3 h-7 w-7 animate-spin rounded-full border-2 border-[#223654] border-t-[#4ba3e3]" />
+                  <p className="text-sm font-medium">Creating your photo strip...</p>
                 </div>
               )}
 
@@ -352,19 +351,19 @@ export default function CameraPage({
             </div>
 
             {/* 3-Shot Strip Progress Thumbnails */}
-            <div className="mt-3 grid grid-cols-3 gap-2.5">
+            <div className="mt-3 grid grid-cols-3 gap-2">
               {[0, 1, 2].map((idx) => {
                 const shot = takenShots[idx];
                 const isCurrent = isCapturing && currentShotIndex === idx + 1;
                 return (
                   <div
                     key={idx}
-                    className={`relative aspect-[4/3] overflow-hidden rounded-xl border transition ${
+                    className={`relative aspect-[4/3] overflow-hidden rounded-lg border transition-colors ${
                       shot
-                        ? 'border-[#38bdf8]'
+                        ? 'border-[#4ba3e3]'
                         : isCurrent
-                          ? 'border-[#38bdf8] bg-[#38bdf8]/15 ring-2 ring-[#38bdf8]/30'
-                          : 'border-dashed border-white/20 bg-white/5'
+                          ? 'border-[#4ba3e3] bg-[#4ba3e3]/10'
+                          : 'border-dashed border-[#2c4468] bg-[#15253d]'
                     }`}
                   >
                     {shot ? (
@@ -374,13 +373,13 @@ export default function CameraPage({
                           alt={`Pose ${idx + 1}`}
                           className="h-full w-full object-cover"
                         />
-                        <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#38bdf8] text-[#0b192c]">
+                        <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-md bg-[#4ba3e3] text-[#0e1b2e]">
                           <Check className="h-3 w-3 stroke-[3]" />
                         </span>
                       </>
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-sky-200/60">
-                        Pose 0{idx + 1}
+                      <div className="flex h-full w-full items-center justify-center text-xs font-medium text-[#9cb0cb]">
+                        Pose {idx + 1}
                       </div>
                     )}
                   </div>
@@ -398,60 +397,60 @@ export default function CameraPage({
               type="button"
               onClick={handleStartCapture}
               disabled={isCapturing || cameraStatus !== 'ready'}
-              className="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#38bdf8] to-[#0ea5e9] px-6 py-4 text-base font-extrabold text-[#0b192c] shadow-lg shadow-sky-400/25 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-600 disabled:to-slate-600 disabled:text-slate-300 disabled:shadow-none"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#4ba3e3] px-6 py-3.5 text-sm font-semibold text-[#0e1b2e] transition-colors hover:bg-[#5eb0ec] active:bg-[#3e94d3] disabled:cursor-not-allowed disabled:bg-[#223654] disabled:text-[#7f96b6]"
             >
-              <Camera className="h-5 w-5" />
+              <Camera className="h-4.5 w-4.5" />
               <span>
                 {isCapturing
-                  ? `Mengambil Pose ${currentShotIndex}/${activeLayout.shots}...`
-                  : 'Take 3-Photo Strip'}
+                  ? `Capturing pose ${currentShotIndex}/${activeLayout.shots}...`
+                  : 'Capture Your Moment'}
               </span>
             </button>
           </div>
 
           {/* 1. Frame Selector (Auto-active default + Custom Upload) */}
-          <div className="voyage-glass order-1 rounded-2xl p-4 shadow-lg">
+          <div className="voyage-glass rounded-lg p-4">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-sky-200 uppercase">
-                <Frame className="h-3.5 w-3.5 text-[#38bdf8]" />
-                <span>Frame Strip</span>
+              <div className="flex items-center gap-1.5 text-sm font-semibold text-[#f4f7fb]">
+                <Frame className="h-4 w-4 text-[#4ba3e3]" />
+                <span>Choose Your Frame</span>
               </div>
               <button
                 type="button"
                 disabled={isCapturing}
                 onClick={() => setShowCustomFrameModal(true)}
-                className="inline-flex items-center gap-1 rounded-lg border border-sky-300/30 bg-[#38bdf8]/15 px-2.5 py-1 text-[11px] font-bold text-sky-100 transition hover:bg-[#38bdf8]/25 active:scale-95 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-md border border-[#2c4468] bg-[#122136] px-2.5 py-1.5 text-xs font-medium text-[#f4f7fb] transition-colors hover:bg-[#1d314f] disabled:opacity-50"
               >
                 <Plus className="h-3.5 w-3.5" />
-                <span>Tambah Frame</span>
+                <span>Add frame</span>
               </button>
             </div>
 
             {storageWarning && (
-              <p className="mb-2.5 rounded-lg border border-amber-400/30 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-medium text-amber-200">
+              <p className="mb-2.5 rounded-md border border-amber-400/30 bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-200">
                 {storageWarning}
               </p>
             )}
 
-            <div className="no-scrollbar flex gap-2.5 overflow-x-auto pb-1 md:grid md:grid-cols-2 md:overflow-visible md:pb-0">
+            <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 md:grid md:grid-cols-2 md:overflow-visible md:pb-0">
               {frames.map((frame) => {
                 const selected = activeFrame.id === frame.id;
                 return (
                   <div
                     key={frame.id}
-                    className={`relative flex shrink-0 items-center rounded-xl border transition md:shrink ${
+                    className={`relative flex shrink-0 items-center rounded-md border transition-colors md:shrink ${
                       selected
-                        ? 'border-[#38bdf8] bg-[#38bdf8]/15 ring-1 ring-[#38bdf8]/60'
-                        : 'border-white/12 bg-white/5 hover:border-white/25 hover:bg-white/10'
+                        ? 'border-[#4ba3e3] bg-[#4ba3e3]/12'
+                        : 'border-[#223654] bg-[#122136] hover:border-[#34507a] hover:bg-[#1a2d49]'
                     }`}
                   >
                     <button
                       type="button"
                       disabled={isCapturing}
                       onClick={() => setFrameId(frame.id)}
-                      className="flex min-w-0 flex-1 items-center gap-2.5 p-2 text-left active:scale-[0.98] disabled:opacity-50"
+                      className="flex min-w-0 flex-1 items-center gap-2.5 p-2 text-left disabled:opacity-50"
                     >
-                      <div className="relative h-14 w-9 shrink-0 overflow-hidden rounded-lg border border-white/15 bg-[#0b192c]">
+                      <div className="relative h-14 w-8 shrink-0 overflow-hidden rounded border border-[#223654] bg-[#0e1b2e]">
                         <img
                           src={frame.assets.strip}
                           alt={frame.name}
@@ -459,14 +458,10 @@ export default function CameraPage({
                         />
                       </div>
                       <div className="min-w-0 pr-5">
-                        <p
-                          className={`truncate text-xs font-bold ${
-                            selected ? 'text-white' : 'text-sky-100'
-                          }`}
-                        >
+                        <p className="truncate text-xs font-semibold text-[#f4f7fb]">
                           {frame.name}
                         </p>
-                        <p className="truncate text-[11px] text-sky-200/70">{frame.description}</p>
+                        <p className="truncate text-[11px] text-[#b8c7dc]">{frame.description}</p>
                       </div>
                     </button>
 
@@ -475,9 +470,9 @@ export default function CameraPage({
                         type="button"
                         disabled={isCapturing}
                         onClick={() => onDeleteCustomFrame(frame.id)}
-                        className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-md text-sky-200/60 transition hover:bg-red-500/20 hover:text-red-300 disabled:opacity-40"
-                        title="Hapus frame custom"
-                        aria-label={`Hapus ${frame.name}`}
+                        className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded text-[#9cb0cb] transition-colors hover:bg-red-500/15 hover:text-red-300 disabled:opacity-40"
+                        title="Delete custom frame"
+                        aria-label={`Delete ${frame.name}`}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -489,13 +484,13 @@ export default function CameraPage({
           </div>
 
           {/* 2. Real-Time Filter Selector */}
-          <div className="voyage-glass order-2 rounded-2xl p-4 shadow-lg">
+          <div className="voyage-glass rounded-lg p-4">
             <div className="mb-3 flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-sky-200 uppercase">
-                <Sparkles className="h-3.5 w-3.5 text-[#38bdf8]" />
-                <span>Filter Real-Time</span>
+              <div className="flex items-center gap-1.5 text-sm font-semibold text-[#f4f7fb]">
+                <Sparkles className="h-4 w-4 text-[#4ba3e3]" />
+                <span>Filter</span>
               </div>
-              <span className="text-[11px] font-semibold text-sky-200/70">{activeFilter.name}</span>
+              <span className="text-xs text-[#b8c7dc]">{activeFilter.name}</span>
             </div>
 
             <div className="no-scrollbar flex gap-2 overflow-x-auto pb-0.5 md:flex-wrap">
@@ -507,14 +502,14 @@ export default function CameraPage({
                     type="button"
                     disabled={isCapturing}
                     onClick={() => setFilterId(filter.id)}
-                    className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition active:scale-95 disabled:opacity-50 ${
+                    className={`inline-flex shrink-0 items-center gap-2 rounded-md border px-3 py-2 text-xs font-medium transition-colors disabled:opacity-50 ${
                       selected
-                        ? 'border-[#38bdf8] bg-[#38bdf8] text-[#0b192c]'
-                        : 'border-white/15 bg-white/8 text-sky-100 hover:bg-white/15'
+                        ? 'border-[#4ba3e3] bg-[#4ba3e3] text-[#0e1b2e]'
+                        : 'border-[#223654] bg-[#122136] text-[#f4f7fb] hover:bg-[#1a2d49]'
                     }`}
                   >
                     <span
-                      className="h-3.5 w-3.5 rounded-full ring-1 ring-white/30"
+                      className="h-3 w-3 rounded-full border border-white/25"
                       style={{ background: filter.swatch }}
                     />
                     <span>{filter.name}</span>

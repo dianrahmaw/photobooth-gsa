@@ -34,7 +34,7 @@ async function dataUrlToBlob(dataUrl) {
  */
 export async function uploadStripToStorage(dataUrl) {
   if (!isSupabaseConfigured || !supabase) {
-    throw new Error('Supabase belum tersambung. Pastikan VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY sudah diisi.');
+    throw new Error('Supabase is not connected yet. Check that VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are configured.');
   }
 
   const blob = await dataUrlToBlob(dataUrl);
@@ -49,14 +49,14 @@ export async function uploadStripToStorage(dataUrl) {
     });
 
   if (uploadError) {
-    throw new Error(`Gagal mengunggah foto ke Supabase Storage: ${uploadError.message}`);
+    throw new Error(`Could not upload photo to Supabase Storage: ${uploadError.message}`);
   }
 
   const { data: publicUrlData } = supabase.storage.from(BUCKET_NAME).getPublicUrl(fileName);
   const imageUrl = publicUrlData?.publicUrl;
 
   if (!imageUrl) {
-    throw new Error('Gagal mendapatkan URL publik foto dari Supabase.');
+    throw new Error('Could not retrieve the public photo URL from Supabase.');
   }
 
   return imageUrl;
@@ -67,7 +67,7 @@ export async function uploadStripToStorage(dataUrl) {
  * Uses Supabase Storage + Database when configured, or falls back to localStorage for local testing.
  */
 export async function submitPrintRequest({ dataUrl, guestName, frameName, existingImageUrl }) {
-  const cleanName = guestName?.trim() || 'Tamu Voyage';
+  const cleanName = guestName?.trim() || 'Voyage Guest';
   const cleanFrame = frameName?.trim() || 'Gemini Voyage';
 
   if (isSupabaseConfigured && supabase) {
@@ -87,7 +87,7 @@ export async function submitPrintRequest({ dataUrl, guestName, frameName, existi
       .single();
 
     if (insertError) {
-      throw new Error(`Gagal menyimpan antrean cetak: ${insertError.message}`);
+      throw new Error(`Could not add photo to the print queue: ${insertError.message}`);
     }
 
     return { item: data, mode: 'supabase' };
@@ -120,7 +120,7 @@ export async function fetchPrintQueue() {
       .limit(100);
 
     if (error) {
-      throw new Error(`Gagal memuat antrean cetak: ${error.message}`);
+      throw new Error(`Could not load the print queue: ${error.message}`);
     }
     return data || [];
   }
@@ -135,7 +135,7 @@ export async function updatePrintStatus(id, status) {
   if (isSupabaseConfigured && supabase) {
     const { error } = await supabase.from(TABLE_NAME).update({ status }).eq('id', id);
     if (error) {
-      throw new Error(`Gagal memperbarui status: ${error.message}`);
+      throw new Error(`Could not update print status: ${error.message}`);
     }
     return;
   }
@@ -151,7 +151,7 @@ export async function deletePrintItem(id) {
   if (isSupabaseConfigured && supabase) {
     const { error } = await supabase.from(TABLE_NAME).delete().eq('id', id);
     if (error) {
-      throw new Error(`Gagal menghapus antrean: ${error.message}`);
+      throw new Error(`Could not remove item from queue: ${error.message}`);
     }
     return;
   }

@@ -28,7 +28,7 @@ import PrintSheet4R from './PrintSheet4R';
 function formatTime(isoString) {
   if (!isoString) return '';
   try {
-    return new Date(isoString).toLocaleTimeString('id-ID', {
+    return new Date(isoString).toLocaleTimeString('en-US', {
       hour: '2-digit',
       minute: '2-digit',
     });
@@ -56,7 +56,7 @@ export default function AdminPrintPage() {
       const data = await fetchPrintQueue();
       setItems(data);
     } catch (err) {
-      setError(err.message || 'Gagal memuat antrean cetak.');
+      setError(err.message || 'Could not load the print queue.');
     } finally {
       setLoading(false);
     }
@@ -166,24 +166,24 @@ export default function AdminPrintPage() {
         {/* Top Header Bar */}
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
-                Print Station — Monitoring
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="font-display text-2xl font-bold text-[#f4f7fb] sm:text-3xl">
+                Print queue
               </h1>
               {isSupabaseConfigured ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-200">
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-200">
                   <Wifi className="h-3.5 w-3.5" />
-                  Supabase Realtime Aktif
+                  Connected
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-200">
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-400/25 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-200">
                   <WifiOff className="h-3.5 w-3.5" />
-                  Mode Simulasi Lokal
+                  Local demo mode
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-sky-200/75 sm:text-sm">
-              Cetak langsung ke Epson L3210 • 1 kertas 4R otomatis berisi 2 strip identik.
+            <p className="mt-1 text-sm text-[#b8c7dc]">
+              Print directly to Epson L3210. Each 4R sheet holds two matching photo strips.
             </p>
           </div>
 
@@ -191,29 +191,29 @@ export default function AdminPrintPage() {
             <button
               type="button"
               onClick={() => setShowBoothQr(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-sky-300/35 bg-[#38bdf8]/15 px-3.5 py-2 text-xs font-bold text-sky-100 transition hover:bg-[#38bdf8]/25 active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#2c4468] bg-[#15253d] px-3.5 py-2 text-xs font-medium text-[#f4f7fb] transition-colors hover:bg-[#1d314f]"
             >
-              <QrCode className="h-3.5 w-3.5 text-[#38bdf8]" />
-              <span>QR Booth Peserta</span>
+              <QrCode className="h-3.5 w-3.5 text-[#4ba3e3]" />
+              <span>Booth QR code</span>
             </button>
 
             <button
               type="button"
               onClick={() => setShowCutGuide((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-md border px-3.5 py-2 text-xs font-medium transition-colors ${
                 showCutGuide
-                  ? 'border-[#38bdf8]/60 bg-[#38bdf8]/20 text-sky-100'
-                  : 'border-white/15 bg-white/8 text-sky-200/75 hover:bg-white/15'
+                  ? 'border-[#4ba3e3] bg-[#4ba3e3]/15 text-[#f4f7fb]'
+                  : 'border-[#223654] bg-[#15253d] text-[#b8c7dc] hover:bg-[#1d314f]'
               }`}
             >
               <Scissors className="h-3.5 w-3.5" />
-              <span>Garis Potong: {showCutGuide ? 'ON' : 'OFF'}</span>
+              <span>Cut guide: {showCutGuide ? 'On' : 'Off'}</span>
             </button>
 
             <button
               type="button"
               onClick={loadQueue}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/8 px-3.5 py-2 text-xs font-bold text-sky-100 transition hover:bg-white/15 active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#223654] bg-[#15253d] px-3.5 py-2 text-xs font-medium text-[#f4f7fb] transition-colors hover:bg-[#1d314f]"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Refresh</span>
@@ -223,49 +223,48 @@ export default function AdminPrintPage() {
 
         {/* Setup Guide Banner when Supabase .env is not configured yet */}
         {!isSupabaseConfigured && (
-          <div className="mb-6 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100">
-            <p className="font-bold text-amber-200">
-              Supabase belum tersambung (saat ini pakai Mode Simulasi Lokal di browser ini saja)
+          <div className="mb-5 rounded-lg border border-amber-400/25 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100">
+            <p className="font-semibold text-amber-200">
+              Supabase is not connected yet (running in local demo mode on this browser)
             </p>
             <p className="mt-1 text-amber-100/85">
-              Agar foto dari HP peserta masuk otomatis ke laptop ini: 1) Jalankan file{' '}
-              <code className="rounded bg-black/30 px-1.5 py-0.5 text-sky-200">
+              To sync photos from participant phones automatically: run{' '}
+              <code className="rounded bg-black/30 px-1.5 py-0.5 text-[#f4f7fb]">
                 supabase-setup.sql
               </code>{' '}
-              di Supabase SQL Editor, 2) Salin{' '}
-              <code className="rounded bg-black/30 px-1.5 py-0.5 text-sky-200">.env.example</code>{' '}
-              menjadi <code className="rounded bg-black/30 px-1.5 py-0.5 text-sky-200">.env</code>{' '}
-              lalu isi{' '}
-              <code className="rounded bg-black/30 px-1.5 py-0.5 text-sky-200">
+              in the Supabase SQL Editor, copy{' '}
+              <code className="rounded bg-black/30 px-1.5 py-0.5 text-[#f4f7fb]">.env.example</code>{' '}
+              to <code className="rounded bg-black/30 px-1.5 py-0.5 text-[#f4f7fb]">.env</code>{' '}
+              with your{' '}
+              <code className="rounded bg-black/30 px-1.5 py-0.5 text-[#f4f7fb]">
                 VITE_SUPABASE_URL
               </code>{' '}
-              &{' '}
-              <code className="rounded bg-black/30 px-1.5 py-0.5 text-sky-200">
+              and{' '}
+              <code className="rounded bg-black/30 px-1.5 py-0.5 text-[#f4f7fb]">
                 VITE_SUPABASE_ANON_KEY
               </code>
-              , lalu restart <code className="rounded bg-black/30 px-1.5 py-0.5">npm run dev</code>
-              .
+              , then restart <code className="rounded bg-black/30 px-1.5 py-0.5">npm run dev</code>.
             </p>
           </div>
         )}
 
         {/* Quick Epson L3210 Setting Tip */}
-        <div className="voyage-glass-soft mb-6 flex items-start gap-3 rounded-2xl p-4 text-xs text-sky-100/90">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#38bdf8]" />
+        <div className="voyage-glass mb-6 flex items-start gap-2.5 rounded-lg p-3.5 text-xs leading-relaxed text-[#b8c7dc]">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#4ba3e3]" />
           <div>
-            <span className="font-bold text-white">Setting Cetak Epson L3210 (Sekali Atur):</span>{' '}
-            Saat dialog Print muncul, pilih printer <strong>Epson L3210</strong> → Paper Size:{' '}
-            <strong>4×6 in (4R)</strong> → Margins: <strong>None</strong> → Scale:{' '}
-            <strong>100%</strong> → Paper Type: <strong>Photo Paper Glossy</strong>.
+            <span className="font-semibold text-[#f4f7fb]">Epson L3210 print settings:</span> select
+            Epson L3210, Paper Size <strong>4×6 in (4R)</strong>, Margins{' '}
+            <strong>None</strong>, Scale <strong>100%</strong>, and Paper Type{' '}
+            <strong>Photo Paper Glossy</strong>.
           </div>
         </div>
 
         {/* Filter Tabs */}
         <div className="mb-5 flex flex-wrap items-center gap-2">
           {[
-            { id: 'pending', label: 'Menunggu Cetak', count: counts.pending },
-            { id: 'printed', label: 'Sudah Dicetak', count: counts.printed },
-            { id: 'all', label: 'Semua', count: counts.all },
+            { id: 'pending', label: 'Pending', count: counts.pending },
+            { id: 'printed', label: 'Printed', count: counts.printed },
+            { id: 'all', label: 'All', count: counts.all },
           ].map((tab) => {
             const active = filterStatus === tab.id;
             return (
@@ -273,16 +272,16 @@ export default function AdminPrintPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setFilterStatus(tab.id)}
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+                className={`inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-xs font-medium transition-colors ${
                   active
-                    ? 'border-[#38bdf8] bg-[#38bdf8] text-[#0b192c]'
-                    : 'border-white/15 bg-white/8 text-sky-100 hover:bg-white/15'
+                    ? 'border-[#4ba3e3] bg-[#4ba3e3] text-[#0e1b2e]'
+                    : 'border-[#223654] bg-[#15253d] text-[#f4f7fb] hover:bg-[#1d314f]'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${
-                    active ? 'bg-[#0b192c]/15 text-[#0b192c]' : 'bg-white/12 text-sky-100'
+                  className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${
+                    active ? 'bg-[#0e1b2e]/15 text-[#0e1b2e]' : 'bg-[#0e1b2e] text-[#b8c7dc]'
                   }`}
                 >
                   {tab.count}
@@ -294,28 +293,28 @@ export default function AdminPrintPage() {
 
         {/* Error Message */}
         {error && (
-          <div className="mb-5 rounded-xl border border-red-400/30 bg-red-500/15 px-4 py-3 text-xs font-medium text-red-200">
+          <div className="mb-5 rounded-lg border border-red-400/30 bg-red-500/10 px-4 py-3 text-xs font-medium text-red-200">
             {error}
           </div>
         )}
 
         {/* Queue Grid */}
         {loading ? (
-          <div className="voyage-glass flex flex-col items-center justify-center rounded-3xl py-16 text-center">
-            <div className="mb-3 h-8 w-8 animate-spin rounded-full border-3 border-white/20 border-t-[#38bdf8]" />
-            <p className="text-sm font-semibold text-sky-100">Memuat antrean cetak...</p>
+          <div className="voyage-glass flex flex-col items-center justify-center rounded-xl py-16 text-center">
+            <div className="mb-3 h-7 w-7 animate-spin rounded-full border-2 border-[#223654] border-t-[#4ba3e3]" />
+            <p className="text-sm font-medium text-[#b8c7dc]">Loading print queue...</p>
           </div>
         ) : filteredItems.length === 0 ? (
-          <div className="voyage-glass flex flex-col items-center justify-center rounded-3xl px-6 py-16 text-center">
-            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/8 text-[#38bdf8]">
-              <Printer className="h-6 w-6" />
+          <div className="voyage-glass flex flex-col items-center justify-center rounded-xl px-6 py-16 text-center">
+            <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg border border-[#223654] bg-[#122136] text-[#4ba3e3]">
+              <Printer className="h-5 w-5" />
             </div>
-            <p className="font-display text-base font-bold text-white">
-              Belum ada antrean {filterStatus === 'pending' ? 'menunggu cetak' : 'foto'}
+            <p className="font-display text-base font-semibold text-[#f4f7fb]">
+              No {filterStatus === 'pending' ? 'pending print jobs' : 'photos'} yet
             </p>
-            <p className="mt-1 max-w-sm text-xs text-sky-200/75">
-              Begitu peserta menekan tombol <strong>&ldquo;Minta Cetak (Print 4R)&rdquo;</strong> di
-              HP mereka, fotonya akan langsung muncul di sini secara otomatis.
+            <p className="mt-1 max-w-sm text-xs leading-relaxed text-[#b8c7dc]">
+              Once a participant taps <strong>Send to print station (4R)</strong> on their phone,
+              their photo strip will appear here automatically.
             </p>
           </div>
         ) : (
@@ -327,40 +326,40 @@ export default function AdminPrintPage() {
               return (
                 <div
                   key={item.id}
-                  className="voyage-glass flex flex-col justify-between rounded-2xl p-4 shadow-lg"
+                  className="flex flex-col justify-between rounded-xl border border-[#223654] bg-[#15253d] p-4"
                 >
                   {/* Top Meta */}
                   <div className="mb-3 flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate font-display text-base font-bold text-white">
+                      <p className="truncate font-display text-base font-semibold text-[#f4f7fb]">
                         {item.guest_name}
                       </p>
-                      <p className="truncate text-[11px] text-sky-200/75">
-                        {item.frame_name} • {formatTime(item.created_at)}
+                      <p className="truncate text-xs text-[#b8c7dc]">
+                        {item.frame_name}, {formatTime(item.created_at)}
                       </p>
                     </div>
 
                     <span
-                      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase ${
+                      className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium ${
                         isPending
-                          ? 'bg-amber-400/20 text-amber-200'
-                          : 'bg-emerald-400/20 text-emerald-200'
+                          ? 'border-amber-400/25 bg-amber-500/10 text-amber-200'
+                          : 'border-emerald-400/25 bg-emerald-500/10 text-emerald-200'
                       }`}
                     >
                       {isPending ? (
                         <>
-                          <Clock className="h-3 w-3" /> Menunggu
+                          <Clock className="h-3 w-3" /> Pending
                         </>
                       ) : (
                         <>
-                          <CheckCircle2 className="h-3 w-3" /> Tercetak
+                          <CheckCircle2 className="h-3 w-3" /> Printed
                         </>
                       )}
                     </span>
                   </div>
 
-                  {/* Mini 4R Preview (Exact 2:3 / 100×150mm — 2 Identical Strips Side-by-Side) */}
-                  <div className="mb-4 flex flex-col items-center rounded-xl border border-white/12 bg-white/95 p-2.5 shadow-inner">
+                  {/* Mini 4R Preview (Exact 2:3 / 4x6 in — 2 Identical Strips Side-by-Side) */}
+                  <div className="mb-4 flex flex-col items-center rounded-lg border border-[#223654] bg-[#f4f7fb] p-2.5">
                     <div className="relative grid aspect-[2/3] w-40 grid-cols-2 gap-0 overflow-hidden bg-white p-0">
                       <img
                         src={item.image_url}
@@ -376,8 +375,8 @@ export default function AdminPrintPage() {
                         <div className="pointer-events-none absolute inset-y-0 left-1/2 border-l border-dashed border-slate-400" />
                       )}
                     </div>
-                    <span className="mt-1.5 text-[10px] font-bold tracking-wide text-slate-500 uppercase">
-                      Preview 4R • 2 Strip Identik (4×6 in)
+                    <span className="mt-1.5 text-[11px] font-medium text-slate-600">
+                      4R preview (4×6 in)
                     </span>
                   </div>
 
@@ -387,10 +386,10 @@ export default function AdminPrintPage() {
                       type="button"
                       disabled={isBusy}
                       onClick={() => handlePrint4R(item)}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#0ea5e9] px-4 py-2.5 text-xs font-extrabold text-[#0b192c] shadow-md shadow-sky-400/20 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-50"
+                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#4ba3e3] px-4 py-2.5 text-xs font-semibold text-[#0e1b2e] transition-colors hover:bg-[#5eb0ec] active:bg-[#3e94d3] disabled:opacity-50"
                     >
                       <Printer className="h-4 w-4" />
-                      <span>{isBusy ? 'Menyiapkan Cetak...' : 'Print 4R (2 Strip)'}</span>
+                      <span>{isBusy ? 'Preparing print...' : 'Print 4R (2 strips)'}</span>
                     </button>
 
                     <div className="grid grid-cols-3 gap-1.5">
@@ -398,18 +397,18 @@ export default function AdminPrintPage() {
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleToggleStatus(item)}
-                        className="inline-flex items-center justify-center gap-1 rounded-lg border border-white/15 bg-white/8 py-2 text-[11px] font-semibold text-sky-100 transition hover:bg-white/15 disabled:opacity-50"
-                        title={isPending ? 'Tandai Sudah Dicetak' : 'Kembalikan ke Menunggu'}
+                        className="inline-flex items-center justify-center gap-1 rounded-md border border-[#223654] bg-[#122136] py-2 text-xs font-medium text-[#f4f7fb] transition-colors hover:bg-[#1d314f] disabled:opacity-50"
+                        title={isPending ? 'Mark as printed' : 'Move back to pending'}
                       >
                         {isPending ? (
                           <>
                             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />
-                            <span>Selesai</span>
+                            <span>Done</span>
                           </>
                         ) : (
                           <>
                             <RotateCcw className="h-3.5 w-3.5 text-amber-300" />
-                            <span>Ulang</span>
+                            <span>Requeue</span>
                           </>
                         )}
                       </button>
@@ -422,10 +421,10 @@ export default function AdminPrintPage() {
                             `voyage-${item.guest_name.toLowerCase().replace(/\s+/g, '-')}`
                           )
                         }
-                        className="inline-flex items-center justify-center gap-1 rounded-lg border border-white/15 bg-white/8 py-2 text-[11px] font-semibold text-sky-100 transition hover:bg-white/15"
+                        className="inline-flex items-center justify-center gap-1 rounded-md border border-[#223654] bg-[#122136] py-2 text-xs font-medium text-[#f4f7fb] transition-colors hover:bg-[#1d314f]"
                         title="Download PNG"
                       >
-                        <Download className="h-3.5 w-3.5 text-[#38bdf8]" />
+                        <Download className="h-3.5 w-3.5 text-[#4ba3e3]" />
                         <span>PNG</span>
                       </button>
 
@@ -433,11 +432,11 @@ export default function AdminPrintPage() {
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleDelete(item.id)}
-                        className="inline-flex items-center justify-center gap-1 rounded-lg border border-white/15 bg-white/8 py-2 text-[11px] font-semibold text-red-300 transition hover:bg-red-500/20 disabled:opacity-50"
-                        title="Hapus dari antrean"
+                        className="inline-flex items-center justify-center gap-1 rounded-md border border-[#223654] bg-[#122136] py-2 text-xs font-medium text-red-300 transition-colors hover:bg-red-500/15 disabled:opacity-50"
+                        title="Remove from queue"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
-                        <span>Hapus</span>
+                        <span>Delete</span>
                       </button>
                     </div>
                   </div>
@@ -458,49 +457,51 @@ export default function AdminPrintPage() {
       {/* QR Code Modal for Booth Entrance (so participants can scan to open Photobooth) */}
       {showBoothQr && (
         <div
-          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#060f1c]/75 p-4 backdrop-blur-md"
+          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#07101d]/80 p-4"
           role="dialog"
           aria-modal="true"
           onClick={() => setShowBoothQr(false)}
         >
           <div
-            className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#102544] to-[#0b192c] p-6 text-center text-white shadow-2xl"
+            className="relative w-full max-w-sm rounded-xl border border-[#223654] bg-[#15253d] p-6 text-center text-[#f4f7fb]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setShowBoothQr(false)}
-              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-sky-200/70 transition hover:bg-white/10 hover:text-white"
-              aria-label="Tutup"
+              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-md text-[#b8c7dc] transition-colors hover:bg-[#1d314f] hover:text-[#f4f7fb]"
+              aria-label="Close"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <h3 className="font-display text-lg font-bold text-white">QR Link Photobooth</h3>
-            <p className="mt-1 text-xs text-sky-200/75">
-              Arahkan peserta untuk scan QR ini agar langsung masuk ke web Photobooth di HP mereka.
+            <h3 className="font-display text-lg font-semibold text-[#f4f7fb]">
+              Photobooth QR link
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#b8c7dc]">
+              Ask participants to scan this code to open the photobooth on their phones.
             </p>
 
-            <div className="my-5 inline-block rounded-2xl bg-white p-4 shadow-xl">
+            <div className="my-5 inline-block rounded-lg bg-white p-3.5">
               <QRCodeSVG
                 value={boothUrl}
                 size={200}
                 level="M"
                 bgColor="#ffffff"
-                fgColor="#0b192c"
+                fgColor="#0e1b2e"
               />
             </div>
 
-            <p className="mb-4 break-all rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-[11px] font-medium text-sky-200">
+            <p className="mb-4 break-all rounded-md border border-[#223654] bg-[#0e1b2e] px-3 py-2 text-xs text-[#b8c7dc]">
               {boothUrl}
             </p>
 
             <button
               type="button"
               onClick={() => setShowBoothQr(false)}
-              className="w-full rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#0ea5e9] py-3 text-sm font-extrabold text-[#0b192c] transition hover:brightness-110"
+              className="w-full rounded-lg bg-[#4ba3e3] py-2.5 text-sm font-semibold text-[#0e1b2e] transition-colors hover:bg-[#5eb0ec]"
             >
-              Tutup
+              Close
             </button>
           </div>
         </div>

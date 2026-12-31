@@ -94,7 +94,7 @@ export default function App() {
   };
 
   return (
-    <div className="bg-voyage-deep relative min-h-dvh overflow-x-clip text-white">
+    <div className="bg-voyage-deep relative min-h-dvh overflow-x-clip text-[#f4f7fb]">
       <div className="no-print">
         <VoyageBackgroundDecor />
       </div>
@@ -104,12 +104,12 @@ export default function App() {
         onBack={handleBack}
         subtitle={
           view === 'admin'
-            ? 'Print Station • 4R (2 Strip)'
+            ? '4R print station'
             : view === 'camera'
-              ? '3-Shot Photo Strip • Frame otomatis aktif'
+              ? 'Three-pose photo strip'
               : view === 'preview'
-                ? 'Preview, simpan & kirim ke meja print'
-                : 'Capture the Moment'
+                ? 'Save or send to print'
+                : 'Explore English, Capture Your Journey.'
         }
       />
 
@@ -147,6 +147,29 @@ export default function App() {
       )}
 
       {view === 'admin' && <AdminPrintPage />}
+
+      <footer className="no-print border-t border-white/15 bg-[#0b192c]/78 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-center text-xs text-[#a6c4ea] sm:flex-row sm:px-6 sm:text-left">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+            <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4285F4]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#EA4335]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FBBC05]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#34A853]" />
+            </span>
+            <span className="font-display font-semibold text-[#f8fafc]">Gemini Voyage</span>
+            <span className="text-white/25" aria-hidden="true">|</span>
+            <span>Google Student Ambassador</span>
+            <span className="text-white/25" aria-hidden="true">|</span>
+            <span className="text-[#bae6fd]">Batch 2 · 2026</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="text-[#7dd3fc]">Together, we rise further.</span>
+            <span className="text-white/25" aria-hidden="true">|</span>
+            <span>Made with Gemini Canvas.</span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
